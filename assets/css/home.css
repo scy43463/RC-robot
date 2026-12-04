@@ -294,142 +294,47 @@ html:not([data-theme="dark"]) .theme-toggle .icon-moon { opacity: 0; transform: 
 [data-theme="dark"] .theme-toggle .icon-sun { opacity: 0; transform: translateY(-18px) rotate(-60deg); }
 [data-theme="dark"] .theme-toggle .icon-moon { opacity: 1; transform: translateY(0) rotate(0); color: #6ee7b7; }
 
-/* ---------- Asymmetric Split Hero ---------- */
+/* ---------- Grand Cinematic Hero ---------- */
 .intro {
-  padding: 64px 0 36px;
+  padding: 78px 0 42px;
 }
 
-.hero-split {
-  display: grid;
-  grid-template-columns: minmax(0, 1.35fr) minmax(290px, 0.95fr);
-  gap: 32px;
+.hero-grand {
+  display: flex;
+  flex-direction: column;
   align-items: center;
+  text-align: center;
 }
 
-.hero-badge {
+.hero-top-row {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
-  padding: 6px 14px;
+  gap: 14px;
+  padding: 6px 18px 6px 8px;
   border-radius: var(--radius-full);
-  background: var(--tag-bg);
-  border: 1px solid var(--tag-border);
-  color: var(--tag-text);
-  font-size: 0.8rem;
-  font-weight: 600;
-  margin-bottom: 18px;
-}
-
-.hero-badge-dot {
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background: var(--emerald);
-  box-shadow: 0 0 8px var(--emerald);
-}
-
-h1.gradient-text {
-  font-size: clamp(2.25rem, 4.4vw, 3.35rem);
-  font-weight: 800;
-  line-height: 1.15;
-  letter-spacing: -0.025em;
-  margin-bottom: 18px;
-  background: var(--gradient-title);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-}
-
-.subtitle {
-  font-size: 1.06rem;
-  line-height: 1.82;
-  color: var(--text-muted);
-  margin-bottom: 26px;
-}
-
-.intro-contact-links {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px;
-}
-
-.intro-contact-link {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  min-height: 40px;
-  padding: 8px 16px;
-  border-radius: 10px;
   background: var(--bg-surface);
-  backdrop-filter: blur(12px);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
   border: 1px solid var(--border-light);
-  color: var(--text-main);
-  font-size: 0.88rem;
-  font-weight: 600;
   box-shadow: var(--shadow-sm);
-  transition: transform 0.2s ease, border-color 0.2s ease, background-color 0.2s ease, color 0.2s ease;
-}
-
-.intro-contact-link:first-child {
-  background: linear-gradient(135deg, rgba(16, 185, 129, 0.20), rgba(34, 211, 238, 0.18));
-  border-color: var(--border-strong);
-}
-
-.intro-contact-link i {
-  font-size: 0.92rem;
-  color: var(--brand);
-}
-
-.intro-contact-link:hover {
-  transform: translateY(-2px);
-  border-color: var(--brand);
-  background: var(--bg-active);
-  color: var(--brand);
-}
-
-/* Right Column: Frosted Robotics Telemetry Card */
-.hero-card {
-  background: var(--bg-surface);
-  backdrop-filter: blur(18px);
-  -webkit-backdrop-filter: blur(18px);
-  border: 1px solid var(--border-light);
-  border-radius: var(--radius-lg);
-  padding: 26px;
-  box-shadow: var(--shadow-card);
-  position: relative;
-  overflow: hidden;
-}
-
-.hero-card::before {
-  content: "";
-  position: absolute;
-  inset: 0 0 auto 0;
-  height: 2px;
-  background: linear-gradient(90deg, var(--emerald), var(--cyan), var(--violet));
-}
-
-.hero-card-top {
-  display: flex;
-  align-items: center;
-  gap: 18px;
-  margin-bottom: 20px;
+  margin-bottom: 28px;
 }
 
 .avatar-container {
   position: relative;
-  width: 78px;
-  height: 78px;
+  width: 44px;
+  height: 44px;
   flex-shrink: 0;
 }
 
 .avatar-glow {
   position: absolute;
-  inset: -6px;
+  inset: -4px;
   border-radius: 50%;
   background: conic-gradient(from 0deg, var(--emerald), var(--cyan), var(--violet), var(--emerald));
-  filter: blur(14px);
-  opacity: 0.5;
-  animation: avatar-spin 16s linear infinite;
+  filter: blur(10px);
+  opacity: 0.65;
+  animation: avatar-spin 14s linear infinite;
 }
 
 @keyframes avatar-spin {
@@ -440,52 +345,155 @@ h1.gradient-text {
 .avatar {
   position: relative;
   z-index: 1;
-  width: 78px;
-  height: 78px;
+  width: 44px;
+  height: 44px;
   border-radius: 50%;
   object-fit: cover;
   border: 2px solid var(--border-strong);
   background: var(--bg-panel);
 }
 
-.hero-card-id h3 {
-  font-size: 1.15rem;
-  font-weight: 700;
-  margin-bottom: 2px;
+.hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--tag-text);
+  font-size: 0.84rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
 }
 
-.hero-card-id p {
-  font-size: 0.83rem;
+.hero-badge-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--emerald);
+  box-shadow: 0 0 10px var(--emerald);
+}
+
+h1.gradient-text {
+  font-size: clamp(2.85rem, 5.8vw, 4.45rem);
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+  margin-bottom: 18px;
+  background: var(--gradient-title);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.hero-role {
+  font-size: clamp(1.12rem, 2.1vw, 1.42rem);
+  font-weight: 600;
+  color: var(--text-main);
+  letter-spacing: 0.02em;
+  margin-bottom: 18px;
+  opacity: 0.94;
+}
+
+.subtitle {
+  font-size: 1.02rem;
+  line-height: 1.9;
   color: var(--text-muted);
-  font-family: var(--font-mono);
+  max-width: 720px;
+  margin-bottom: 32px;
 }
 
-.telemetry-grid {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 10px;
+.intro-contact-links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+  margin-bottom: 44px;
 }
 
-.telemetry-item {
-  background: var(--bg-panel);
+.intro-contact-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  min-height: 44px;
+  padding: 10px 20px;
+  border-radius: 12px;
+  background: var(--bg-surface);
+  backdrop-filter: blur(14px);
   border: 1px solid var(--border-light);
-  border-radius: 10px;
-  padding: 11px 13px;
+  color: var(--text-main);
+  font-size: 0.92rem;
+  font-weight: 600;
+  box-shadow: var(--shadow-sm);
+  transition: transform 0.22s ease, border-color 0.22s ease, background-color 0.22s ease, color 0.22s ease, box-shadow 0.22s ease;
+}
+
+.intro-contact-link:first-child {
+  background: linear-gradient(135deg, rgba(16, 185, 129, 0.24), rgba(34, 211, 238, 0.20));
+  border-color: var(--border-strong);
+}
+
+.intro-contact-link i {
+  font-size: 0.95rem;
+  color: var(--brand);
+}
+
+.intro-contact-link:hover {
+  transform: translateY(-2px);
+  border-color: var(--brand);
+  background: var(--bg-active);
+  color: var(--brand);
+  box-shadow: var(--shadow-hover);
+}
+
+/* Full-Width Frosted Engineering Telemetry Bar */
+.telemetry-bar {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  background: var(--bg-surface);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-card);
+  overflow: hidden;
+  position: relative;
+}
+
+.telemetry-bar::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent 0%, var(--emerald) 25%, var(--cyan) 55%, var(--violet) 80%, transparent 100%);
+}
+
+.telemetry-cell {
+  padding: 20px 22px;
+  text-align: left;
+  position: relative;
+}
+
+.telemetry-cell + .telemetry-cell::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 22%;
+  bottom: 22%;
+  width: 1px;
+  background: var(--border-light);
 }
 
 .telemetry-label {
   display: block;
   font-size: 0.72rem;
   font-family: var(--font-mono);
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
+  letter-spacing: 0.09em;
   color: var(--text-subtle);
-  margin-bottom: 3px;
+  margin-bottom: 6px;
 }
 
 .telemetry-val {
   display: block;
-  font-size: 0.88rem;
+  font-size: 0.98rem;
   font-weight: 700;
   color: var(--text-main);
 }
@@ -837,14 +845,26 @@ footer {
 
 /* ---------- Responsive ---------- */
 @media (max-width: 900px) {
-  .hero-split,
   .projects-grid,
   .dual-bento {
     grid-template-columns: 1fr;
   }
 
+  .telemetry-bar {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .telemetry-cell:nth-child(3)::before {
+    display: none;
+  }
+
+  .telemetry-cell:nth-child(3),
+  .telemetry-cell:nth-child(4) {
+    border-top: 1px solid var(--border-light);
+  }
+
   .intro {
-    padding: 40px 0 24px;
+    padding: 46px 0 28px;
   }
 }
 

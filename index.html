@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>scy | 个人作品集</title>
   <link rel="stylesheet" href="https://cdn.bootcdn.net/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-  <link rel="stylesheet" href="assets/css/home.css?v=bento1">
+  <link rel="stylesheet" href="assets/css/home.css?v=bento2">
   <script>
     (function () {
       var saved = localStorage.getItem("theme");
@@ -46,58 +46,51 @@
   </div>
 
   <main>
-    <!-- Asymmetric Split Hero -->
+    <!-- Grand Cinematic Hero -->
     <section id="intro" class="intro">
-      <div class="container hero-split">
-        <div class="hero-left">
+      <div class="container hero-grand">
+        <div class="hero-top-row">
+          <div class="avatar-container">
+            <div class="avatar-glow"></div>
+            <img class="avatar" src="assets/images/avatar.svg" alt="个人头像" data-i18n="intro.avatarAlt">
+          </div>
           <div class="hero-badge">
             <span class="hero-badge-dot" aria-hidden="true"></span>
-            <span>ROBOCON 2027 · 桂航机器人实验室</span>
+            <span>ROBOCON 2027 · 桂林航天工业学院机器人实验室</span>
           </div>
-
-          <h1 class="gradient-text" data-i18n="intro.title">你好，我是 scy</h1>
-
-          <p class="subtitle" data-i18n="intro.desc">
-            大二在校生 · 电子信息工程本科在读<br>
-            深耕 STM32 嵌入式系统开发与底层驱动架构设计<br>
-            专注于机器人运动控制、机械臂与龙门架机构协同及整机系统联调
-          </p>
-
-          <div class="intro-contact-links"></div>
         </div>
 
-        <!-- Frosted Robotics Telemetry Identity Card -->
-        <aside class="hero-card">
-          <div class="hero-card-top">
-            <div class="avatar-container">
-              <div class="avatar-glow"></div>
-              <img class="avatar" src="assets/images/avatar.svg" alt="个人头像" data-i18n="intro.avatarAlt">
-            </div>
-            <div class="hero-card-id">
-              <h3>scy</h3>
-              <p>@scy43463 · Embedded &amp; Control</p>
-            </div>
-          </div>
+        <h1 class="gradient-text" data-i18n="intro.title">你好，我是 scy</h1>
 
-          <div class="telemetry-grid">
-            <div class="telemetry-item">
-              <span class="telemetry-label">MCU / Bus</span>
-              <span class="telemetry-val">STM32H7 · FDCAN</span>
-            </div>
-            <div class="telemetry-item">
-              <span class="telemetry-label">Actuator</span>
-              <span class="telemetry-val">灵足 Robstride</span>
-            </div>
-            <div class="telemetry-item">
-              <span class="telemetry-label">Mechanisms</span>
-              <span class="telemetry-val">2R 机械臂 · 龙门架</span>
-            </div>
-            <div class="telemetry-item">
-              <span class="telemetry-label">Locomotion</span>
-              <span class="telemetry-val">麦轮底盘 · 4阶爬梯</span>
-            </div>
+        <p class="hero-role">STM32 嵌入式系统开发 · 机器人运动控制与整机联调</p>
+
+        <p class="subtitle" data-i18n="intro.desc">
+          大二在校生 · 电子信息工程本科在读<br>
+          深耕 STM32 嵌入式系统开发与底层驱动架构设计<br>
+          专注于机器人运动控制、机械臂与龙门架机构协同及整机系统联调
+        </p>
+
+        <div class="intro-contact-links"></div>
+
+        <!-- Full-Width Frosted Engineering Spec Bar -->
+        <div class="telemetry-bar">
+          <div class="telemetry-cell">
+            <span class="telemetry-label">MAJOR / GRADE</span>
+            <span class="telemetry-val">电子信息工程 · 大二</span>
           </div>
-        </aside>
+          <div class="telemetry-cell">
+            <span class="telemetry-label">MCU / BUS</span>
+            <span class="telemetry-val">STM32H7 · FDCAN</span>
+          </div>
+          <div class="telemetry-cell">
+            <span class="telemetry-label">MECHANISMS</span>
+            <span class="telemetry-val">灵足 2R 机械臂 · 龙门架</span>
+          </div>
+          <div class="telemetry-cell">
+            <span class="telemetry-label">LOCOMOTION</span>
+            <span class="telemetry-val">麦轮底盘 · 4阶爬梯</span>
+          </div>
+        </div>
       </div>
     </section>
 
