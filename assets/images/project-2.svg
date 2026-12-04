@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 420">
+  <rect width="640" height="420" fill="#ffffff"/>
+  <g fill="none" stroke="#1e293b" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="175" y="120" width="290" height="140" rx="16"/>
+    <path d="M210 155 L265 155 L295 190 L355 190 L395 150 L435 150"/>
+    <circle cx="210" cy="155" r="6" fill="#ffffff"/>
+    <circle cx="295" cy="190" r="6" fill="#ffffff"/>
+    <circle cx="395" cy="150" r="6" fill="#ffffff"/>
+    <path d="M215 260 L195 310 M425 260 L445 310 M280 260 L270 305 M360 260 L370 305"/>
+    <path d="M140 315 H500" stroke-dasharray="6 6" opacity="0.5"/>
+  </g>
+  <text x="320" y="362" text-anchor="middle" fill="#475569" font-family="Segoe UI, sans-serif" font-size="15" font-weight="600" letter-spacing="1.5">PROJECT 02 · LINEART / CAD STYLE</text>
+</svg>

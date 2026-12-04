@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>项目展示 | Portfolio</title>
+  <link rel="stylesheet" href="assets/css/style.css">
+  <script>
+    (function () {
+      var saved = localStorage.getItem("theme");
+      if (saved === "light" || saved === "dark") {
+        document.documentElement.setAttribute("data-theme", saved);
+      }
+    })();
+  </script>
+</head>
+<body>
+  <header class="nav">
+    <div class="nav-inner">
+      <a href="index.html" class="logo">your<span class="logo-accent">name</span></a>
+      <nav class="nav-links">
+        <a href="index.html">首页</a>
+        <a href="projects.html" class="active">项目</a>
+        <a href="thoughts.html">文章</a>
+      </nav>
+      <div class="nav-spacer"></div>
+      <div class="nav-right">
+        <a class="nav-ext" href="https://github.com/your-username" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+        <button type="button" class="sub-theme-btn" id="subThemeToggle" aria-label="切换主题" title="切换深色/浅色模式">◐</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <h1>项目</h1>
+    <p class="page-lead">这里展示所有项目的详细介绍、演示媒体与评测指标。后续发来作品素材后，可将下方占位图替换为实拍照片或 <code>&lt;video&gt;</code> 原速演示视频。</p>
+
+    <!-- Project 1 -->
+    <article id="project-1" class="proj">
+      <div class="proj-head">
+        <h2>代表项目一（待替换）</h2>
+        <div class="proj-meta">核心角色 · 平台/技术栈 · 2026</div>
+      </div>
+      <div class="proj-cols">
+        <div class="proj-media">
+          <img src="assets/images/project-1.svg" alt="代表项目一封面">
+        </div>
+        <div class="proj-desc">
+          <p>在这里补充项目一的背景与完整技术方案，包括架构设计、模块拆分以及你个人负责的核心部分。</p>
+          <p>支持直接嵌入实拍演示视频（<code>&lt;video controls preload="metadata" playsinline&gt;</code>）或多张高清截图。</p>
+          <div class="tags">
+            <span class="tag real">实机 / 实战</span>
+            <span class="tag">Tag 1</span>
+            <span class="tag">Tag 2</span>
+            <span class="tag">Architecture</span>
+          </div>
+          <a class="repo-link" href="https://github.com/your-username" target="_blank" rel="noopener noreferrer">→ Project-01 Repo</a>
+        </div>
+      </div>
+    </article>
+
+    <!-- Project 2 with Benchmark Table -->
+    <article id="project-2" class="proj">
+      <div class="proj-head">
+        <h2>代表项目二（线稿 / 设计风）</h2>
+        <div class="proj-meta">算法 / 结构 / 设计 · 2026</div>
+      </div>
+      <div class="proj-cols">
+        <div class="proj-media">
+          <img src="assets/images/project-2.svg" alt="代表项目二封面">
+        </div>
+        <div class="proj-desc">
+          <p>在这里介绍项目二的设计思路、关键参数与迭代过程。下方预留了与参考站一致的指标对比表格结构，适合放实验数据或性能评测结果。</p>
+          <div class="tags">
+            <span class="tag sim">仿真 / 评测</span>
+            <span class="tag">Algorithm</span>
+            <span class="tag">Prototype</span>
+            <span class="tag">Deployment</span>
+          </div>
+          <a class="repo-link" href="https://github.com/your-username" target="_blank" rel="noopener noreferrer">→ Project-02 Repo</a>
+        </div>
+      </div>
+
+      <div class="proj-sub">
+        <h3>核心指标 / 评测结果（示例表格）</h3>
+        <div class="tbl-wrap">
+          <table class="tbl">
+            <thead>
+              <tr>
+                <th>测试场景</th>
+                <th>指标 A</th>
+                <th>指标 B</th>
+                <th>结果</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>场景 1（基准）</td>
+                <td>1.0x</td>
+                <td>99.2%</td>
+                <td>通过</td>
+              </tr>
+              <tr>
+                <td>场景 2（进阶）</td>
+                <td>1.5x</td>
+                <td>97.8%</td>
+                <td>通过</td>
+              </tr>
+              <tr>
+                <td>场景 3（极限）</td>
+                <td>2.0x</td>
+                <td>95.4%</td>
+                <td>通过</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </article>
+
+    <!-- Project 3 -->
+    <article id="project-3" class="proj">
+      <div class="proj-head">
+        <h2>代表项目三（仿真 / 演示）</h2>
+        <div class="proj-meta">可视化 / 演示系统 · 2025 – 2026</div>
+      </div>
+      <div class="proj-media" style="margin-bottom: 18px;">
+        <img src="assets/images/project-3.svg" alt="代表项目三封面">
+      </div>
+      <div class="proj-desc">
+        <p>宽幅展示样式，适合放置全景截图、界面录屏、仿真场景或宽屏演示视频。</p>
+        <div class="tags">
+          <span class="tag sim">仿真</span>
+          <span class="tag">Simulation</span>
+          <span class="tag">Visualization</span>
+          <span class="tag">Pipeline</span>
+        </div>
+        <a class="repo-link" href="https://github.com/your-username" target="_blank" rel="noopener noreferrer">→ Project-03 Repo</a>
+      </div>
+    </article>
+
+    <!-- Project 4 -->
+    <article id="project-4" class="proj">
+      <div class="proj-head">
+        <h2>代表项目四（综合工程）</h2>
+        <div class="proj-meta">全栈 / 综合实践 · 2025</div>
+      </div>
+      <div class="proj-media" style="margin-bottom: 18px;">
+        <img src="assets/images/project-4.svg" alt="代表项目四封面">
+      </div>
+      <div class="proj-desc">
+        <p>项目四的完整介绍区域，发送作品后可按实际数量自由增删或调整排版。</p>
+        <div class="tags">
+          <span class="tag real">实战</span>
+          <span class="tag">Full Stack</span>
+          <span class="tag">Hardware</span>
+          <span class="tag">Real-time</span>
+        </div>
+        <a class="repo-link" href="https://github.com/your-username" target="_blank" rel="noopener noreferrer">→ Project-04 Repo</a>
+      </div>
+    </article>
+
+    <div class="back-row">
+      <a href="index.html">← 返回首页</a>
+      <a href="thoughts.html">看文章 →</a>
+    </div>
+  </main>
+
+  <footer class="site">
+    <span>© 2026 YourName</span>
+    <div class="foot-links">
+      <a href="https://github.com/your-username" target="_blank" rel="noopener noreferrer">GitHub</a>
+      <a href="https://space.bilibili.com/" target="_blank" rel="noopener noreferrer">Bilibili</a>
+      <a href="mailto:your-email@example.com">Email</a>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var btn = document.getElementById("subThemeToggle");
+      if (!btn) return;
+      btn.addEventListener("click", function () {
+        var cur = document.documentElement.getAttribute("data-theme") || "dark";
+        var next = cur === "dark" ? "light" : "dark";
+        document.documentElement.setAttribute("data-theme", next);
+        localStorage.setItem("theme", next);
+      });
+    })();
+  </script>
+</body>
+</html>
