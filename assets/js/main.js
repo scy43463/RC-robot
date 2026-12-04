@@ -65,8 +65,7 @@
   const TIMELINE_EVENTS = [
     { dateKey: "timeline.t1.date", titleKey: "timeline.t1.title", descKey: "timeline.t1.desc" },
     { dateKey: "timeline.t2.date", titleKey: "timeline.t2.title", descKey: "timeline.t2.desc" },
-    { dateKey: "timeline.t3.date", titleKey: "timeline.t3.title", descKey: "timeline.t3.desc" },
-    { dateKey: "timeline.t4.date", titleKey: "timeline.t4.title", descKey: "timeline.t4.desc" }
+    { dateKey: "timeline.t3.date", titleKey: "timeline.t3.title", descKey: "timeline.t3.desc" }
   ];
 
   const TECH_STACK = [

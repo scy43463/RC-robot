@@ -58,24 +58,19 @@
   },
   "timeline": {
     "t1": {
-      "date": "2026.06 – Present",
-      "title": "Current Focus / Role (Placeholder)",
-      "desc": "Brief summary of your current project responsibilities and technical focus."
+      "date": "2026.09 – 2026.12",
+      "title": "ROBOCON 2027 \"Nvwa Mending the Sky\" Autonomous Robot · Motion Control",
+      "desc": "Developed and tuned full-machine motion control for the ROBOCON 2027 autonomous robot, covering Mecanum chassis, 2-axis Robstride robotic arm, and gantry mechanism coordination."
     },
     "t2": {
-      "date": "2025.09 – 2026.05",
-      "title": "Key Competition / Internship / Research",
-      "desc": "Core contributions, engineering milestones, and measurable outcomes."
+      "date": "2025.10",
+      "title": "Joined GUAT Robotics Laboratory",
+      "desc": "Started from embedded firmware development and progressed into classical motion control (kinematics modeling, closed-loop PID control, and low-level driver tuning)."
     },
     "t3": {
-      "date": "2025.03",
-      "title": "Joined Lab / Engineering Team",
-      "desc": "Progressed from foundational development to end-to-end project delivery."
-    },
-    "t4": {
-      "date": "2024.09",
-      "title": "B.Eng. in Electronic Information Engineering",
-      "desc": "Started undergraduate studies and hands-on engineering in embedded systems and robotics."
+      "date": "2025.09",
+      "title": "Enrolled at Guilin University of Aerospace Technology",
+      "desc": "B.Eng. student in Electronic Information Engineering."
     }
   },
   "skills": {

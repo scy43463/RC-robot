@@ -42,10 +42,9 @@
         desc: "这里可以放置你的代表性长文、技术总结、设计规范或 PDF/Word 文档下载入口。"
       },
       timeline: {
-        t1: { date: "2026.06 – 至今", title: "当前核心项目 / 角色（待替换）", desc: "简要描述你目前正在负责或深入钻研的方向与项目成果。" },
-        t2: { date: "2025.09 – 2026.05", title: "重要竞赛 / 实习 / 科研经历", desc: "记录你在该阶段承担的核心职责、解决的关键问题以及取得的成绩。" },
-        t3: { date: "2025.03", title: "加入实验室 / 技术团队", desc: "从基础开发起步，逐步深入核心领域并完成多个完整工程项目落地。" },
-        t4: { date: "2024.09", title: "电子信息工程本科在读", desc: "开启嵌入式系统与机器人控制方向的学习与工程实践。" }
+        t1: { date: "2026.09 – 2026.12", title: "ROBOCON 2027「女娲补天」全自动机器人 · 运动控制", desc: "负责 ROBOCON 2027 赛季「女娲补天」全自动机器人的运动控制与整机联调，涵盖全向麦轮底盘、灵足电机 2 轴机械臂及龙门架机构协同控制。" },
+        t2: { date: "2025.10", title: "加入桂林航天工业学院机器人实验室", desc: "从嵌入式软件起步，逐步深入传统运动控制领域（运动学解算、PID 闭环控制与底层驱动调试）。" },
+        t3: { date: "2025.09", title: "入学桂林航天工业学院", desc: "电子信息工程本科在读。" }
       },
       skills: { cat1: "核心方向", cat2: "工程与算法", cat3: "设计与仿真", cat4: "软件与工具" },
       footer: { copyright: "© 2026 scy · 嵌入式开发 / 机器人运控 / 机械臂与龙门架" }
@@ -92,10 +91,9 @@
         desc: "Highlight a flagship essay, technical whitepaper, design spec, or downloadable document here."
       },
       timeline: {
-        t1: { date: "2026.06 – Present", title: "Current Focus / Role (Placeholder)", desc: "Brief summary of your current project responsibilities and technical focus." },
-        t2: { date: "2025.09 – 2026.05", title: "Key Competition / Internship / Research", desc: "Core contributions, engineering milestones, and measurable outcomes." },
-        t3: { date: "2025.03", title: "Joined Lab / Engineering Team", desc: "Progressed from foundational development to end-to-end project delivery." },
-        t4: { date: "2024.09", title: "B.Eng. in Electronic Information Engineering", desc: "Started undergraduate studies and hands-on engineering in embedded systems and robotics." }
+        t1: { date: "2026.09 – 2026.12", title: "ROBOCON 2027 \"Nvwa Mending the Sky\" Autonomous Robot · Motion Control", desc: "Developed and tuned full-machine motion control for the ROBOCON 2027 autonomous robot, covering Mecanum chassis, 2-axis Robstride robotic arm, and gantry mechanism coordination." },
+        t2: { date: "2025.10", title: "Joined GUAT Robotics Laboratory", desc: "Started from embedded firmware development and progressed into classical motion control (kinematics modeling, closed-loop PID control, and low-level driver tuning)." },
+        t3: { date: "2025.09", title: "Enrolled at Guilin University of Aerospace Technology", desc: "B.Eng. student in Electronic Information Engineering." }
       },
       skills: { cat1: "Core Focus", cat2: "Engineering", cat3: "Design & Sim", cat4: "Tools & Workflow" },
       footer: { copyright: "© 2026 scy · Embedded Systems / Robot Control / Manipulator & Gantry" }
