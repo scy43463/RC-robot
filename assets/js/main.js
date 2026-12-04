@@ -40,11 +40,12 @@
       id: "project-3",
       titleKey: "projects.p3.title",
       descKey: "projects.p3.desc",
+      videoPreview: "assets/videos/arm-grasp.mp4#t=0.6",
       thumbnail: "assets/images/project-3.svg",
       lineart: false,
-      tags: ["Simulation", "Visualization", "Benchmark", "Pipeline"],
+      tags: ["Autonomous Grasp", "Bezier", "Analytic IK", "Dynamics FF", "STM32"],
       actions: [
-        { labelKey: "projects.p3.codeLabel", href: "https://github.com/your-username", icon: "fa-brands fa-github", external: true },
+        { labelKey: "projects.p3.codeLabel", href: "https://github.com/scy43463/stm32-robot-control", icon: "fa-brands fa-github", external: true },
         { labelKey: "projects.p3.detailLabel", href: "projects.html#project-3", icon: "fa-solid fa-play", external: false }
       ]
     },

@@ -39,10 +39,10 @@
       "detailLabel": "View Simulation"
     },
     "p3": {
-      "title": "Featured Project 03 (Demo / Eval)",
-      "desc": "Great for projects with benchmarks, simulation demos, or interactive visualizations. Links directly to its dedicated section on the projects showcase page.",
-      "codeLabel": "Repository",
-      "detailLabel": "View Details"
+      "title": "2-Axis Robotic Arm Autonomous Grasp & Bezier Trajectory",
+      "desc": "Full autonomous pick-and-lift cycle (INIT → PICK → dwell/grasp → Bezier lift) implemented on LGRobotSystem. Combines analytic 2R inverse kinematics, gravity + rigid-body + Coulomb friction feedforward, and MIT impedance control for smooth, low-impact hardware grasping.",
+      "codeLabel": "stm32-robot-control",
+      "detailLabel": "Grasp Video"
     },
     "p4": {
       "title": "Featured Project 04 (Systems)",

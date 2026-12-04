@@ -132,24 +132,32 @@
       </div>
     </article>
 
-    <!-- Project 3 -->
+    <!-- Project 3: Robotic Arm Autonomous Grasp Video -->
     <article id="project-3" class="proj">
       <div class="proj-head">
-        <h2>代表项目三（仿真 / 演示）</h2>
-        <div class="proj-meta">可视化 / 演示系统 · 2025 – 2026</div>
+        <h2>2 轴机械臂自主抓取与贝塞尔轨迹控制</h2>
+        <div class="proj-meta">ROBOCON 2027 实机演示 · 完整抓取周期（INIT → PICK → 抓取 → HOME）· 原速无声</div>
       </div>
       <div class="proj-media" style="margin-bottom: 18px;">
-        <img src="assets/images/project-3.svg" alt="代表项目三封面">
+        <video controls muted playsinline preload="metadata">
+          <source src="assets/videos/arm-grasp.mp4" type="video/mp4">
+          您的浏览器暂不支持播放该视频。
+        </video>
       </div>
       <div class="proj-desc">
-        <p>宽幅展示样式，适合放置全景截图、界面录屏、仿真场景或宽屏演示视频。</p>
+        <p>该视频为机械臂实机抓取物体演示（1280×720 原速实拍，已去除环境音频）。整套动作由 <code>LGRobotSystem</code> 固件中的 <code>Arm_Cycle_Grasp</code> 状态机自主调度完成，完整涵盖 <strong>待机下降 → 末端定位抓取与保压 → 笛卡尔二次贝塞尔平滑抬升</strong> 三个阶段。</p>
+        <p><strong>核心控制亮点：</strong><br>
+        • <strong>奇异区规避与解析逆解</strong>：伸直待机段采用关节空间五次多项式平滑下降，避免边界奇异；抓取抬升段在笛卡尔空间按二次贝塞尔曲线规划，并由 2R 解析逆解实时映射关节目标角与角速度。<br>
+        • <strong>全量动力学前馈 + MIT 闭环</strong>：在 <code>T = τ_ff + Kp·e + Kd·ė</code> 控制律中同时叠加 6 参数重力补偿、刚体惯量/科氏力前馈与平滑库仑摩擦前馈，大幅抑制高速启停与负载变化带来的末端抖动，实现稳、准、顺的抓取搬运。</p>
         <div class="tags">
-          <span class="tag sim">仿真</span>
-          <span class="tag">Simulation</span>
-          <span class="tag">Visualization</span>
-          <span class="tag">Pipeline</span>
+          <span class="tag real">实机</span>
+          <span class="tag">自主抓取</span>
+          <span class="tag">二次贝塞尔规划</span>
+          <span class="tag">解析逆解</span>
+          <span class="tag">动力学前馈</span>
+          <span class="tag">STM32</span>
         </div>
-        <a class="repo-link" href="https://github.com/your-username" target="_blank" rel="noopener noreferrer">→ Project-03 Repo</a>
+        <a class="repo-link" href="https://github.com/scy43463/stm32-robot-control" target="_blank" rel="noopener noreferrer">→ stm32-robot-control</a>
       </div>
     </article>
 
