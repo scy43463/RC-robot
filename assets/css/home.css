@@ -35,9 +35,10 @@
   --selection: #add6ff;
 
   --gradient-title: linear-gradient(120deg, #111827 0%, #6d28d9 52%, #0891b2 100%);
-  --bg-glow-1: rgba(0, 120, 212, 0.10);
-  --bg-glow-2: rgba(0, 168, 150, 0.09);
-  --bg-glow-3: rgba(124, 92, 255, 0.07);
+  --bg-glow-1: rgba(16, 185, 129, 0.11);
+  --bg-glow-2: rgba(20, 184, 166, 0.10);
+  --bg-glow-3: rgba(139, 92, 246, 0.08);
+  --bg-glow-4: rgba(236, 72, 153, 0.05);
   --grid-line: rgba(15, 23, 42, 0.05);
   --vignette: rgba(15, 23, 42, 0.05);
 
@@ -85,9 +86,10 @@
   --selection: #264f78;
 
   --gradient-title: linear-gradient(120deg, #ffffff 0%, #c4b5fd 40%, #67e8f9 100%);
-  --bg-glow-1: rgba(55, 148, 255, 0.20);
-  --bg-glow-2: rgba(78, 201, 176, 0.13);
-  --bg-glow-3: rgba(124, 92, 255, 0.16);
+  --bg-glow-1: rgba(16, 185, 129, 0.22);
+  --bg-glow-2: rgba(45, 212, 191, 0.18);
+  --bg-glow-3: rgba(139, 92, 246, 0.17);
+  --bg-glow-4: rgba(236, 72, 153, 0.09);
   --grid-line: rgba(255, 255, 255, 0.045);
   --vignette: rgba(0, 0, 0, 0.32);
 
@@ -147,40 +149,48 @@ button {
   cursor: pointer;
 }
 
-/* ---------- Aurora Backdrop, Grid & Grain ---------- */
+/* ---------- Arctic Aurora Borealis Backdrop, Grid & Grain ---------- */
 html::before {
   content: "";
   position: fixed;
-  inset: -45%;
+  inset: -25% -35% 15% -35%;
   z-index: -3;
   pointer-events: none;
-  background: conic-gradient(
-    from 0deg at 50% 42%,
-    var(--bg-glow-2) 0deg,
-    var(--bg-glow-1) 95deg,
-    var(--bg-glow-3) 200deg,
-    rgba(244, 114, 182, 0.08) 280deg,
-    var(--bg-glow-2) 360deg
-  );
-  filter: blur(88px);
-  opacity: 0.9;
-  animation: aurora-spin 90s linear infinite;
-  -webkit-mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 1) 0%, rgba(0, 0, 0, 0.65) 45%, rgba(0, 0, 0, 0) 76%);
-  mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 1) 0%, rgba(0, 0, 0, 0.65) 45%, rgba(0, 0, 0, 0) 76%);
+  background:
+    linear-gradient(
+      115deg,
+      transparent 10%,
+      var(--bg-glow-1) 26%,
+      var(--bg-glow-2) 42%,
+      var(--bg-glow-3) 58%,
+      var(--bg-glow-4) 72%,
+      transparent 88%
+    ),
+    radial-gradient(ellipse 65% 42% at 24% 22%, var(--bg-glow-1), transparent 68%),
+    radial-gradient(ellipse 58% 38% at 76% 18%, var(--bg-glow-3), transparent 66%),
+    radial-gradient(ellipse 70% 34% at 50% 32%, var(--bg-glow-2), transparent 70%);
+  filter: blur(64px);
+  opacity: 0.92;
+  transform: skewY(-6deg);
+  animation: aurora-curtain 22s ease-in-out infinite alternate;
+  -webkit-mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 1) 0%, rgba(0, 0, 0, 0.72) 52%, rgba(0, 0, 0, 0) 88%);
+  mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 1) 0%, rgba(0, 0, 0, 0.72) 52%, rgba(0, 0, 0, 0) 88%);
 }
 
 body::before {
   content: "";
   position: fixed;
-  inset: 0;
+  inset: -10% -15% 0 -15%;
   z-index: -2;
   pointer-events: none;
   background:
-    radial-gradient(circle at 18% 12%, var(--bg-glow-2), transparent 44%),
-    radial-gradient(circle at 82% 16%, var(--bg-glow-3), transparent 42%),
-    radial-gradient(circle at 52% 40%, var(--bg-glow-1), transparent 48%),
+    radial-gradient(ellipse 52% 36% at 18% 14%, var(--bg-glow-1), transparent 62%),
+    radial-gradient(ellipse 48% 34% at 54% 8%, var(--bg-glow-2), transparent 60%),
+    radial-gradient(ellipse 50% 38% at 84% 16%, var(--bg-glow-3), transparent 64%),
+    radial-gradient(ellipse 42% 28% at 68% 28%, var(--bg-glow-4), transparent 66%),
     radial-gradient(ellipse at center, transparent 58%, var(--vignette) 100%);
-  animation: glow-drift 36s ease-in-out infinite alternate;
+  filter: blur(28px);
+  animation: aurora-shimmer 16s ease-in-out infinite alternate;
 }
 
 body::after {
@@ -198,14 +208,31 @@ body::after {
   mask-image: radial-gradient(ellipse 85% 65% at 50% 18%, rgba(0, 0, 0, 0.95) 0%, rgba(0, 0, 0, 0.35) 55%, rgba(0, 0, 0, 0) 100%);
 }
 
-@keyframes aurora-spin {
-  from { transform: rotate(0deg); }
-  to { transform: rotate(360deg); }
+@keyframes aurora-curtain {
+  0% {
+    transform: translate3d(-4%, -2%, 0) skewY(-7deg) scale(1.02);
+  }
+  50% {
+    transform: translate3d(3%, 2%, 0) skewY(-3deg) scale(1.07, 0.96);
+  }
+  100% {
+    transform: translate3d(-2%, -3%, 0) skewY(-8deg) scale(1.04, 1.08);
+  }
 }
 
-@keyframes glow-drift {
-  0% { transform: translate3d(0, 0, 0) scale(1); }
-  100% { transform: translate3d(0, -18px, 0) scale(1.04); }
+@keyframes aurora-shimmer {
+  0% {
+    transform: translate3d(2%, 0, 0) scale(1);
+    opacity: 0.85;
+  }
+  50% {
+    transform: translate3d(-3%, -14px, 0) scale(1.05);
+    opacity: 1;
+  }
+  100% {
+    transform: translate3d(1%, -8px, 0) scale(1.02);
+    opacity: 0.88;
+  }
 }
 
 @keyframes avatar-spin {
