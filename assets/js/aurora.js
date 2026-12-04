@@ -1,7 +1,10 @@
 (() => {
   /* =========================================================
-     Arctic Aurora Borealis + Subtle Starfield Canvas
-     Silky 60fps curtains, theme-aware (Dark Night / Arctic Dawn)
+     Photorealistic Arctic Aurora Borealis + Crisp Polar Starfield
+     - Sharp twinkling stars (no canvas-wide CSS blur)
+     - 3 sweeping S-curve aurora curtains with 140+ fine vertical rays
+     - Bright emerald lower rim fading upward into cyan -> violet -> rose
+     - Gentle mouse parallax & Dark/Light theme adaptation
      ========================================================= */
   const canvas = document.getElementById("aurora-canvas");
   if (!canvas) return;
@@ -13,7 +16,14 @@
   let height = 0;
   let dpr = Math.min(window.devicePixelRatio || 1, 2);
   let stars = [];
-  let rafId = null;
+  let mouseX = 0;
+  let mouseY = 0;
+  let smoothX = 0;
+  let smoothY = 0;
+
+  // Occasional gentle shooting star
+  let meteor = null;
+  let nextMeteorTime = 4.5;
 
   function resize() {
     width = window.innerWidth;
@@ -25,13 +35,14 @@
     canvas.style.height = height + "px";
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
-    const count = Math.min(85, Math.floor((width * height) / 18000));
+    const count = Math.min(130, Math.floor((width * height) / 12000));
     stars = Array.from({ length: count }, () => ({
       x: Math.random() * width,
-      y: Math.random() * height * 0.72,
-      r: Math.random() * 1.3 + 0.35,
+      y: Math.random() * height * 0.78,
+      r: Math.random() < 0.15 ? 1.45 : Math.random() * 0.95 + 0.3,
       phase: Math.random() * Math.PI * 2,
-      speed: 0.4 + Math.random() * 0.9
+      speed: 0.5 + Math.random() * 1.4,
+      tint: Math.random() < 0.25 ? "186, 230, 253" : "236, 246, 255"
     }));
   }
 
@@ -39,114 +50,181 @@
     return document.documentElement.getAttribute("data-theme") !== "light";
   }
 
-  function drawRibbon(t, cfg, dark) {
-    const {
-      baseY,
-      amp,
-      freq,
-      speed,
-      curtainH,
-      colorTop,
-      colorMid,
-      colorBot,
-      phaseOffset
-    } = cfg;
+  function drawSkyGlow(t, dark) {
+    ctx.save();
+    const g1 = ctx.createRadialGradient(
+      width * (0.28 + 0.04 * Math.sin(t * 0.18)) + smoothX * 18,
+      height * 0.18 + smoothY * 10,
+      20,
+      width * 0.30,
+      height * 0.24,
+      Math.max(width, height) * 0.58
+    );
+    g1.addColorStop(0, dark ? "rgba(16, 185, 129, 0.16)" : "rgba(16, 185, 129, 0.10)");
+    g1.addColorStop(0.5, dark ? "rgba(20, 184, 166, 0.06)" : "rgba(20, 184, 166, 0.04)");
+    g1.addColorStop(1, "rgba(0, 0, 0, 0)");
+    ctx.fillStyle = g1;
+    ctx.fillRect(0, 0, width, height);
 
-    const steps = 48;
-    const dx = width / steps;
+    const g2 = ctx.createRadialGradient(
+      width * (0.76 + 0.04 * Math.cos(t * 0.15)) - smoothX * 16,
+      height * 0.14 + smoothY * 10,
+      20,
+      width * 0.74,
+      height * 0.20,
+      Math.max(width, height) * 0.52
+    );
+    g2.addColorStop(0, dark ? "rgba(139, 92, 246, 0.16)" : "rgba(124, 58, 237, 0.08)");
+    g2.addColorStop(0.55, dark ? "rgba(56, 189, 248, 0.06)" : "rgba(56, 189, 248, 0.04)");
+    g2.addColorStop(1, "rgba(0, 0, 0, 0)");
+    ctx.fillStyle = g2;
+    ctx.fillRect(0, 0, width, height);
+    ctx.restore();
+  }
+
+  function drawAuroraCurtain(t, cfg, dark) {
+    const rays = 150;
+    const dx = width / rays;
 
     ctx.save();
     ctx.globalCompositeOperation = dark ? "screen" : "multiply";
 
-    // Draw vertical translucent light shafts along a flowing sine ridge
-    for (let i = 0; i < steps; i++) {
-      const x0 = i * dx;
-      const x1 = x0 + dx + 1.5;
-      const nx = i / steps;
+    for (let i = 0; i <= rays; i++) {
+      const nx = i / rays;
+      const x = i * dx + smoothX * cfg.parallax;
 
-      const wave =
-        Math.sin(nx * Math.PI * freq + t * speed + phaseOffset) * amp +
-        Math.sin(nx * Math.PI * (freq * 1.9) - t * speed * 0.7 + phaseOffset * 1.7) * (amp * 0.42);
+      // Flowing S-curve ridge across the sky
+      const ridgeY =
+        height * cfg.baseY +
+        Math.sin(nx * Math.PI * cfg.freq + t * cfg.speed + cfg.phase) * cfg.amp +
+        Math.cos(nx * Math.PI * (cfg.freq * 1.85) - t * cfg.speed * 0.65 + cfg.phase * 1.4) * (cfg.amp * 0.45) +
+        (nx - 0.5) * cfg.tilt +
+        smoothY * (cfg.parallax * 0.55);
 
-      const yRidge = height * baseY + wave;
-      const h = curtainH * (0.78 + 0.28 * Math.sin(nx * Math.PI * 2.4 + t * speed * 1.2 + phaseOffset));
+      // Vertical curtain ray shimmer (creates authentic northern-lights vertical striations)
+      const rayPulse =
+        0.55 +
+        0.30 * Math.sin(nx * 28.0 + t * (cfg.speed * 2.1) + cfg.phase) +
+        0.15 * Math.cos(nx * 54.0 - t * (cfg.speed * 3.0));
 
-      // Fade smoothly at horizontal screen edges
-      const edgeFade = Math.sin(nx * Math.PI);
-      const alphaScale = Math.pow(Math.max(0, edgeFade), 0.65);
+      const rayHeight = cfg.curtainH * (0.72 + 0.42 * rayPulse);
+      const edgeFade = Math.pow(Math.max(0, Math.sin(nx * Math.PI)), 0.75);
+      const intensity = edgeFade * rayPulse * (dark ? cfg.alphaDark : cfg.alphaLight);
 
-      const grad = ctx.createLinearGradient(x0, yRidge - h, x0, yRidge + h * 0.28);
-      grad.addColorStop(0, "rgba(0,0,0,0)");
-      grad.addColorStop(0.28, colorTop.replace("ALPHA", (alphaScale * (dark ? 0.14 : 0.08)).toFixed(3)));
-      grad.addColorStop(0.68, colorMid.replace("ALPHA", (alphaScale * (dark ? 0.28 : 0.13)).toFixed(3)));
-      grad.addColorStop(0.88, colorBot.replace("ALPHA", (alphaScale * (dark ? 0.34 : 0.14)).toFixed(3)));
-      grad.addColorStop(1, "rgba(0,0,0,0)");
+      if (intensity < 0.004) continue;
 
+      const grad = ctx.createLinearGradient(x, ridgeY - rayHeight, x, ridgeY + 24);
+      grad.addColorStop(0.00, "rgba(0, 0, 0, 0)");
+      grad.addColorStop(0.24, `rgba(${cfg.colTop}, ${(intensity * 0.36).toFixed(3)})`);
+      grad.addColorStop(0.58, `rgba(${cfg.colMid}, ${(intensity * 0.68).toFixed(3)})`);
+      grad.addColorStop(0.84, `rgba(${cfg.colRim}, ${(intensity * 1.00).toFixed(3)})`);
+      grad.addColorStop(0.94, `rgba(${cfg.colRim}, ${(intensity * 0.45).toFixed(3)})`);
+      grad.addColorStop(1.00, "rgba(0, 0, 0, 0)");
+
+      // Slightly overlapping translucent vertical shafts for silky smoothness
+      const shaftW = dx * 2.4;
       ctx.fillStyle = grad;
-      ctx.fillRect(x0, yRidge - h, x1 - x0, h * 1.28);
+      ctx.fillRect(x - shaftW * 0.5, ridgeY - rayHeight, shaftW, rayHeight + 24);
     }
 
     ctx.restore();
   }
 
-  const RIBBONS_DARK = [
-    {
-      baseY: 0.30,
-      amp: 46,
-      freq: 2.1,
-      speed: 0.32,
-      curtainH: 250,
-      colorTop: "rgba(139, 92, 246, ALPHA)",
-      colorMid: "rgba(45, 212, 191, ALPHA)",
-      colorBot: "rgba(16, 185, 129, ALPHA)",
-      phaseOffset: 0.0
-    },
-    {
-      baseY: 0.24,
-      amp: 54,
-      freq: 1.6,
-      speed: -0.24,
-      curtainH: 230,
-      colorTop: "rgba(236, 72, 153, ALPHA)",
-      colorMid: "rgba(139, 92, 246, ALPHA)",
-      colorBot: "rgba(34, 211, 238, ALPHA)",
-      phaseOffset: 2.2
-    },
-    {
-      baseY: 0.37,
-      amp: 34,
-      freq: 2.8,
-      speed: 0.20,
-      curtainH: 190,
-      colorTop: "rgba(34, 211, 238, ALPHA)",
-      colorMid: "rgba(52, 211, 153, ALPHA)",
-      colorBot: "rgba(16, 185, 129, ALPHA)",
-      phaseOffset: 4.1
-    }
-  ];
+  function drawStarsAndMeteor(t, dark) {
+    if (!dark) return;
 
-  const RIBBONS_LIGHT = [
+    // Crisp twinkling stars
+    for (const s of stars) {
+      const tw = 0.22 + 0.55 * (0.5 + 0.5 * Math.sin(t * s.speed + s.phase));
+      ctx.fillStyle = `rgba(${s.tint}, ${tw.toFixed(3)})`;
+      ctx.beginPath();
+      ctx.arc(s.x + smoothX * 4, s.y + smoothY * 3, s.r, 0, Math.PI * 2);
+      ctx.fill();
+    }
+
+    // Subtle occasional shooting star
+    if (!reducedMotion && t > nextMeteorTime && !meteor) {
+      meteor = {
+        x: width * (0.18 + Math.random() * 0.65),
+        y: height * (0.04 + Math.random() * 0.22),
+        vx: 420 + Math.random() * 220,
+        vy: 140 + Math.random() * 110,
+        start: t,
+        life: 0.75
+      };
+      nextMeteorTime = t + 8 + Math.random() * 10;
+    }
+
+    if (meteor) {
+      const age = t - meteor.start;
+      if (age >= meteor.life) {
+        meteor = null;
+      } else {
+        const p = age / meteor.life;
+        const alpha = Math.sin(p * Math.PI) * 0.65;
+        const hx = meteor.x + meteor.vx * age;
+        const hy = meteor.y + meteor.vy * age;
+        const tx = hx - meteor.vx * 0.12;
+        const ty = hy - meteor.vy * 0.12;
+
+        const mg = ctx.createLinearGradient(tx, ty, hx, hy);
+        mg.addColorStop(0, "rgba(186, 230, 253, 0)");
+        mg.addColorStop(1, `rgba(226, 248, 255, ${alpha.toFixed(3)})`);
+        ctx.strokeStyle = mg;
+        ctx.lineWidth = 1.4;
+        ctx.beginPath();
+        ctx.moveTo(tx, ty);
+        ctx.lineTo(hx, hy);
+        ctx.stroke();
+      }
+    }
+  }
+
+  const CURTAINS = [
     {
-      baseY: 0.28,
-      amp: 40,
-      freq: 2.0,
-      speed: 0.26,
-      curtainH: 220,
-      colorTop: "rgba(124, 58, 237, ALPHA)",
-      colorMid: "rgba(13, 148, 136, ALPHA)",
-      colorBot: "rgba(16, 185, 129, ALPHA)",
-      phaseOffset: 0.4
+      baseY: 0.34,
+      amp: 48,
+      freq: 1.7,
+      speed: 0.28,
+      tilt: -70,
+      curtainH: 250,
+      colTop: "139, 92, 246",   // Arctic Violet
+      colMid: "45, 212, 191",   // Glacial Cyan
+      colRim: "16, 185, 129",   // Bright Emerald Rim
+      alphaDark: 0.22,
+      alphaLight: 0.10,
+      phase: 0.2,
+      parallax: 22
     },
     {
-      baseY: 0.22,
-      amp: 48,
-      freq: 1.5,
-      speed: -0.20,
-      curtainH: 200,
-      colorTop: "rgba(219, 39, 119, ALPHA)",
-      colorMid: "rgba(59, 130, 246, ALPHA)",
-      colorBot: "rgba(20, 184, 166, ALPHA)",
-      phaseOffset: 2.6
+      baseY: 0.27,
+      amp: 58,
+      freq: 1.35,
+      speed: -0.21,
+      tilt: 60,
+      curtainH: 230,
+      colTop: "236, 72, 153",   // Faint Rose-Magenta Fringe
+      colMid: "139, 92, 246",   // Polar Violet
+      colRim: "52, 211, 153",   // Mint-Emerald Rim
+      alphaDark: 0.17,
+      alphaLight: 0.08,
+      phase: 2.4,
+      parallax: -16
+    },
+    {
+      baseY: 0.41,
+      amp: 32,
+      freq: 2.3,
+      speed: 0.19,
+      tilt: -30,
+      curtainH: 180,
+      colTop: "56, 189, 248",   // Sky Cyan
+      colMid: "45, 212, 191",   // Teal
+      colRim: "16, 185, 129",   // Emerald
+      alphaDark: 0.14,
+      alphaLight: 0.07,
+      phase: 4.3,
+      parallax: 12
     }
   ];
 
@@ -154,34 +232,31 @@
     const t = now * 0.001;
     const dark = isDark();
 
+    smoothX += (mouseX - smoothX) * 0.04;
+    smoothY += (mouseY - smoothY) * 0.04;
+
     ctx.clearRect(0, 0, width, height);
+    drawSkyGlow(t, dark);
+    drawStarsAndMeteor(t, dark);
 
-    // Subtle twinkling stars in dark mode
-    if (dark) {
-      for (const s of stars) {
-        const tw = 0.22 + 0.45 * (0.5 + 0.5 * Math.sin(t * s.speed + s.phase));
-        ctx.fillStyle = `rgba(226, 238, 255, ${tw.toFixed(3)})`;
-        ctx.beginPath();
-        ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
-        ctx.fill();
-      }
-    }
-
-    const ribbons = dark ? RIBBONS_DARK : RIBBONS_LIGHT;
-    for (const r of ribbons) {
-      drawRibbon(t, r, dark);
+    for (const c of CURTAINS) {
+      drawAuroraCurtain(t, c, dark);
     }
 
     if (!reducedMotion) {
-      rafId = requestAnimationFrame(render);
+      requestAnimationFrame(render);
     }
   }
+
+  window.addEventListener("mousemove", (e) => {
+    mouseX = (e.clientX / Math.max(1, width) - 0.5) * 2;
+    mouseY = (e.clientY / Math.max(1, height) - 0.5) * 2;
+  }, { passive: true });
 
   resize();
   window.addEventListener("resize", resize);
   render(0);
 
-  // Re-render immediately when theme toggles
   const observer = new MutationObserver(() => {
     if (reducedMotion) render(performance.now());
   });

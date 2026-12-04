@@ -106,14 +106,13 @@ body {
   transition: background-color 0.3s ease, color 0.3s ease;
 }
 
-/* Live Aurora Canvas Layer */
+/* Live Aurora Canvas Layer (crisp stars + silky curtains) */
 #aurora-canvas {
   position: fixed;
   inset: 0;
   z-index: 0;
   pointer-events: none;
-  filter: blur(18px) saturate(1.15);
-  opacity: 0.92;
+  opacity: 0.96;
 }
 
 /* Subtle engineering dot-grid overlay above canvas, below content */
