@@ -12,8 +12,8 @@
       sections: { projects: "个人项目", notes: "写作", timeline: "经历时间轴", skills: "技术栈" },
       projects: {
         p1: {
-          title: "机械臂重力补偿与整机控制系统",
-          desc: "基于 STM32 的机器人整机控制架构，完成机械臂动力学重力补偿前馈控制、龙门架机构协同与底层驱动调试。实机测试中机械臂可在工作空间内任意位姿稳定悬停与柔顺拖动。",
+          title: "灵足电机 2 轴机械臂重力补偿与整机控制",
+          desc: "基于 STM32 与灵足（Robstride）关节电机的 2 轴机械臂控制系统，完成动力学重力补偿前馈控制、龙门架机构协同与底层 CAN 驱动调试。实机测试中 2 轴机械臂可在工作空间内任意位姿稳定悬停与柔顺拖动。",
           codeLabel: "stm32-robot-control",
           detailLabel: "实机视频"
         },
@@ -62,8 +62,8 @@
       sections: { projects: "Projects", notes: "Writing", timeline: "Timeline", skills: "Tech Stack" },
       projects: {
         p1: {
-          title: "Robotic Arm Gravity Compensation & Control System",
-          desc: "STM32-based robot control framework featuring feedforward gravity compensation for the robotic arm, gantry mechanism coordination, and low-level motor driver tuning. Enables smooth compliant positioning and stable zero-drift hovering on hardware.",
+          title: "2-Axis Robstride Robotic Arm Gravity Compensation & Control",
+          desc: "STM32-based 2-axis robotic arm control system powered by Robstride (灵足) actuators, featuring dynamic feedforward gravity compensation, gantry mechanism coordination, and low-level CAN driver tuning for smooth compliant positioning and zero-drift hovering.",
           codeLabel: "stm32-robot-control",
           detailLabel: "Hardware Video"
         },

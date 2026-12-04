@@ -27,8 +27,8 @@
   },
   "projects": {
     "p1": {
-      "title": "Robotic Arm Gravity Compensation & Control System",
-      "desc": "STM32-based robot control framework featuring feedforward gravity compensation for the robotic arm, gantry mechanism coordination, and low-level motor driver tuning. Enables smooth compliant positioning and stable zero-drift hovering on hardware.",
+      "title": "2-Axis Robstride Robotic Arm Gravity Compensation & Control",
+      "desc": "STM32-based 2-axis robotic arm control system powered by Robstride (灵足) actuators, featuring dynamic feedforward gravity compensation, gantry mechanism coordination, and low-level CAN driver tuning for smooth compliant positioning and zero-drift hovering.",
       "codeLabel": "stm32-robot-control",
       "detailLabel": "Hardware Video"
     },

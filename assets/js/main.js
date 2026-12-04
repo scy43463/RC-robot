@@ -18,7 +18,7 @@
       videoPreview: "assets/videos/arm-gravity-comp.mp4#t=0.5",
       thumbnail: "assets/images/project-1.svg",
       lineart: false,
-      tags: ["STM32", "Gravity Comp", "Manipulator", "Gantry", "Motion Control"],
+      tags: ["STM32", "灵足电机", "2-DoF Arm", "Gravity Comp", "Gantry"],
       actions: [
         { labelKey: "projects.p1.codeLabel", href: "https://github.com/scy43463/stm32-robot-control", icon: "fa-brands fa-github", external: true },
         { labelKey: "projects.p1.detailLabel", href: "projects.html#project-1", icon: "fa-solid fa-play", external: false }
