@@ -12,10 +12,10 @@
       sections: { projects: "个人项目", notes: "写作", timeline: "经历时间轴", skills: "技术栈" },
       projects: {
         p1: {
-          title: "代表项目一（待替换）",
-          desc: "这里展示你的核心代表项目简介：包含技术架构、核心亮点、实现难点与最终效果。发送作品资料后可替换为实拍封面、视频与源码链接。",
-          codeLabel: "源码",
-          detailLabel: "视频 / 详情"
+          title: "机械臂重力补偿与整机控制系统",
+          desc: "基于 STM32 的机器人整机控制架构，完成机械臂动力学重力补偿前馈控制、龙门架机构协同与底层驱动调试。实机测试中机械臂可在工作空间内任意位姿稳定悬停与柔顺拖动。",
+          codeLabel: "stm32-robot-control",
+          detailLabel: "实机视频"
         },
         p2: {
           title: "代表项目二（线稿 / 设计风）",
@@ -62,10 +62,10 @@
       sections: { projects: "Projects", notes: "Writing", timeline: "Timeline", skills: "Tech Stack" },
       projects: {
         p1: {
-          title: "Featured Project 01 (Placeholder)",
-          desc: "Overview of your flagship project: architecture, key highlights, engineering challenges, and final results. Ready to replace with your real media and repository links.",
-          codeLabel: "Source",
-          detailLabel: "Video / Details"
+          title: "Robotic Arm Gravity Compensation & Control System",
+          desc: "STM32-based robot control framework featuring feedforward gravity compensation for the robotic arm, gantry mechanism coordination, and low-level motor driver tuning. Enables smooth compliant positioning and stable zero-drift hovering on hardware.",
+          codeLabel: "stm32-robot-control",
+          detailLabel: "Hardware Video"
         },
         p2: {
           title: "Featured Project 02 (Lineart / CAD)",

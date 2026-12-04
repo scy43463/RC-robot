@@ -27,10 +27,10 @@
   },
   "projects": {
     "p1": {
-      "title": "Featured Project 01 (Placeholder)",
-      "desc": "Overview of your flagship project: architecture, key highlights, engineering challenges, and final results. Ready to replace with your real media and repository links.",
-      "codeLabel": "Source",
-      "detailLabel": "Video / Details"
+      "title": "Robotic Arm Gravity Compensation & Control System",
+      "desc": "STM32-based robot control framework featuring feedforward gravity compensation for the robotic arm, gantry mechanism coordination, and low-level motor driver tuning. Enables smooth compliant positioning and stable zero-drift hovering on hardware.",
+      "codeLabel": "stm32-robot-control",
+      "detailLabel": "Hardware Video"
     },
     "p2": {
       "title": "Featured Project 02 (Lineart / CAD)",

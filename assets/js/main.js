@@ -15,9 +15,10 @@
       id: "project-1",
       titleKey: "projects.p1.title",
       descKey: "projects.p1.desc",
+      videoPreview: "assets/videos/arm-gravity-comp.mp4#t=0.5",
       thumbnail: "assets/images/project-1.svg",
       lineart: false,
-      tags: ["Tag 1", "Tag 2", "Architecture", "System"],
+      tags: ["STM32", "Gravity Comp", "Manipulator", "Gantry", "Motion Control"],
       actions: [
         { labelKey: "projects.p1.codeLabel", href: "https://github.com/scy43463/stm32-robot-control", icon: "fa-brands fa-github", external: true },
         { labelKey: "projects.p1.detailLabel", href: "projects.html#project-1", icon: "fa-solid fa-play", external: false }
@@ -171,10 +172,14 @@
         })
         .join("");
 
+      const mediaHtml = proj.videoPreview
+        ? `<video class="${imgClass}" src="${proj.videoPreview}" muted playsinline preload="metadata" aria-label="${title}"></video>`
+        : `<img class="${imgClass}" src="${proj.thumbnail}" alt="${title}" loading="lazy">`;
+
       return `
         <article class="card project-card reveal">
           <div class="project-thumbnail-wrapper">
-            <img class="${imgClass}" src="${proj.thumbnail}" alt="${title}" loading="lazy">
+            ${mediaHtml}
           </div>
           <div class="project-body">
             <h3>${title}</h3>

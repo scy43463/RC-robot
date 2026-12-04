@@ -38,21 +38,25 @@
     <!-- Project 1 -->
     <article id="project-1" class="proj">
       <div class="proj-head">
-        <h2>代表项目一（待替换）</h2>
-        <div class="proj-meta">核心角色 · 平台/技术栈 · 2026</div>
+        <h2>机械臂重力补偿与整机控制系统</h2>
+        <div class="proj-meta">STM32 嵌入式控制 · 机械臂重力补偿 &amp; 龙门架协同 · 实拍 · 无声原速</div>
       </div>
       <div class="proj-cols">
         <div class="proj-media">
-          <img src="assets/images/project-1.svg" alt="代表项目一封面">
+          <video class="portrait" controls muted playsinline preload="metadata">
+            <source src="assets/videos/arm-gravity-comp.mp4" type="video/mp4">
+            您的浏览器暂不支持播放该视频。
+          </video>
         </div>
         <div class="proj-desc">
-          <p>在这里补充项目一的背景与完整技术方案，包括架构设计、模块拆分以及你个人负责的核心部分。</p>
-          <p>支持直接嵌入实拍演示视频（<code>&lt;video controls preload="metadata" playsinline&gt;</code>）或多张高清截图。</p>
+          <p>基于 STM32 搭建的机器人整机控制系统（<code>LGRobotSystem</code>），覆盖底层电机驱动通信、机械臂动力学重力补偿前馈控制以及龙门架机构协同控制。</p>
+          <p>左侧视频为机械臂重力补偿实机测试（原速实拍，已去除环境音频）：在重力前馈力矩补偿下，机械臂能够在任意位姿实现稳定悬停与轻力柔顺拖动，有效降低位置闭环稳态误差并提升整机操作响应性。</p>
           <div class="tags">
-            <span class="tag real">实机 / 实战</span>
-            <span class="tag">Tag 1</span>
-            <span class="tag">Tag 2</span>
-            <span class="tag">Architecture</span>
+            <span class="tag real">实机</span>
+            <span class="tag">STM32</span>
+            <span class="tag">重力补偿</span>
+            <span class="tag">机械臂</span>
+            <span class="tag">龙门架</span>
           </div>
           <a class="repo-link" href="https://github.com/scy43463/stm32-robot-control" target="_blank" rel="noopener noreferrer">→ stm32-robot-control</a>
         </div>
