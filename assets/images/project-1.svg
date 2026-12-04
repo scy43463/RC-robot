@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 420">
+  <defs>
+    <linearGradient id="g1" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0f172a"/>
+      <stop offset="100%" stop-color="#1e293b"/>
+    </linearGradient>
+    <linearGradient id="a1" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#3794ff"/>
+      <stop offset="100%" stop-color="#2dd4bf"/>
+    </linearGradient>
+  </defs>
+  <rect width="640" height="420" fill="url(#g1)"/>
+  <g stroke="rgba(255,255,255,0.06)" stroke-width="1">
+    <path d="M0 70H640M0 140H640M0 210H640M0 280H640M0 350H640"/>
+    <path d="M80 0V420M160 0V420M240 0V420M320 0V420M400 0V420M480 0V420M560 0V420"/>
+  </g>
+  <rect x="170" y="105" width="300" height="170" rx="14" fill="#111827" stroke="url(#a1)" stroke-width="2"/>
+  <circle cx="200" cy="133" r="6" fill="#ef4444"/>
+  <circle cx="220" cy="133" r="6" fill="#f59e0b"/>
+  <circle cx="240" cy="133" r="6" fill="#10b981"/>
+  <rect x="200" y="160" width="140" height="10" rx="5" fill="#3794ff" opacity="0.85"/>
+  <rect x="200" y="184" width="220" height="8" rx="4" fill="#475569"/>
+  <rect x="200" y="204" width="180" height="8" rx="4" fill="#334155"/>
+  <rect x="200" y="232" width="90" height="22" rx="6" fill="#2dd4bf" opacity="0.25" stroke="#2dd4bf"/>
+  <text x="320" y="330" text-anchor="middle" fill="#94a3b8" font-family="Segoe UI, sans-serif" font-size="16" font-weight="600" letter-spacing="1.5">PROJECT 01 · COVER PLACEHOLDER</text>
+</svg>

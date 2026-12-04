@@ -1,0 +1,90 @@
+{
+  "meta": {
+    "title": "scy | Portfolio"
+  },
+  "nav": {
+    "home": "Home",
+    "projects": "Projects",
+    "thoughts": "Writing",
+    "langSwitch": "中文"
+  },
+  "intro": {
+    "avatarAlt": "Profile Avatar",
+    "title": "Hi, I'm scy",
+    "desc": "Sophomore · B.Eng. in Electronic Information Engineering<br>Focused on STM32 Embedded Systems &amp; Low-Level Driver Architecture<br>Dedicated to Robot Motion Control, Manipulator &amp; Gantry Coordination, and Full-System Integration",
+    "contacts": {
+      "email": "Email",
+      "github": "GitHub",
+      "bilibili": "Bilibili",
+      "videos": "Showcase"
+    }
+  },
+  "sections": {
+    "projects": "Projects",
+    "notes": "Writing",
+    "timeline": "Timeline",
+    "skills": "Tech Stack"
+  },
+  "projects": {
+    "p1": {
+      "title": "Featured Project 01 (Placeholder)",
+      "desc": "Overview of your flagship project: architecture, key highlights, engineering challenges, and final results. Ready to replace with your real media and repository links.",
+      "codeLabel": "Source",
+      "detailLabel": "Video / Details"
+    },
+    "p2": {
+      "title": "Featured Project 02 (Lineart / CAD)",
+      "desc": "Supports lineart/CAD-style thumbnails with automatic dark-mode inversion, ideal for algorithms, mechanical/hardware schematics, or system diagrams.",
+      "codeLabel": "Repository",
+      "detailLabel": "View Details"
+    },
+    "p3": {
+      "title": "Featured Project 03 (Demo / Eval)",
+      "desc": "Great for projects with benchmarks, simulation demos, or interactive visualizations. Links directly to its dedicated section on the projects showcase page.",
+      "codeLabel": "Repository",
+      "detailLabel": "View Details"
+    },
+    "p4": {
+      "title": "Featured Project 04 (Systems)",
+      "desc": "Easily add or remove cards. Each project supports custom tags, external repo/demo links, and anchored detail views.",
+      "codeLabel": "Repository",
+      "detailLabel": "View Details"
+    }
+  },
+  "notes": {
+    "kicker": "ARTICLE / DOC · 2026",
+    "title": "Featured Article or Technical Document (Placeholder)",
+    "desc": "Highlight a flagship essay, technical whitepaper, design spec, or downloadable document here."
+  },
+  "timeline": {
+    "t1": {
+      "date": "2026.06 – Present",
+      "title": "Current Focus / Role (Placeholder)",
+      "desc": "Brief summary of your current project responsibilities and technical focus."
+    },
+    "t2": {
+      "date": "2025.09 – 2026.05",
+      "title": "Key Competition / Internship / Research",
+      "desc": "Core contributions, engineering milestones, and measurable outcomes."
+    },
+    "t3": {
+      "date": "2025.03",
+      "title": "Joined Lab / Engineering Team",
+      "desc": "Progressed from foundational development to end-to-end project delivery."
+    },
+    "t4": {
+      "date": "2024.09",
+      "title": "B.Eng. in Electronic Information Engineering",
+      "desc": "Started undergraduate studies and hands-on engineering in embedded systems and robotics."
+    }
+  },
+  "skills": {
+    "cat1": "Core Focus",
+    "cat2": "Engineering",
+    "cat3": "Design & Sim",
+    "cat4": "Tools & Workflow"
+  },
+  "footer": {
+    "copyright": "© 2026 scy · Embedded Systems / Robot Control / Manipulator & Gantry"
+  }
+}

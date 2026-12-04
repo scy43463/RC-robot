@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 280">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1e1b4b"/>
+      <stop offset="50%" stop-color="#0f172a"/>
+      <stop offset="100%" stop-color="#134e4a"/>
+    </linearGradient>
+    <linearGradient id="ring" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#c4b5fd"/>
+      <stop offset="50%" stop-color="#67e8f9"/>
+      <stop offset="100%" stop-color="#2dd4bf"/>
+    </linearGradient>
+  </defs>
+  <rect width="280" height="280" fill="url(#bg)"/>
+  <circle cx="140" cy="140" r="110" fill="none" stroke="url(#ring)" stroke-width="2" stroke-dasharray="6 6" opacity="0.45"/>
+  <circle cx="140" cy="108" r="38" fill="url(#ring)" opacity="0.9"/>
+  <path d="M72 228 C78 178, 202 178, 208 228" fill="url(#ring)" opacity="0.82"/>
+  <text x="140" y="254" text-anchor="middle" fill="#94a3b8" font-family="Segoe UI, sans-serif" font-size="13" letter-spacing="2">AVATAR</text>
+</svg>

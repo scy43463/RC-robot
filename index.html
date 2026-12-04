@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>scy | 个人作品集</title>
+  <link rel="stylesheet" href="https://cdn.bootcdn.net/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="assets/css/home.css">
+  <script>
+    (function () {
+      var saved = localStorage.getItem("theme");
+      if (saved === "light" || saved === "dark") {
+        document.documentElement.setAttribute("data-theme", saved);
+      }
+    })();
+  </script>
+</head>
+<body>
+  <!-- Sticky Glassmorphic Navigation -->
+  <nav>
+    <div class="container nav-inner">
+      <a href="index.html" class="logo">s<span class="logo-accent">cy</span></a>
+
+      <div class="nav-actions">
+        <ul class="nav-links">
+          <li><a href="#intro" class="active" data-i18n="nav.home">首页</a></li>
+          <li><a href="#projects" data-i18n="nav.projects">项目</a></li>
+          <li><a href="thoughts.html" data-i18n="nav.thoughts">文章</a></li>
+        </ul>
+
+        <div class="nav-controls">
+          <button type="button" class="control-btn lang-toggle" data-i18n="nav.langSwitch" aria-label="Switch Language">English</button>
+          <button type="button" class="control-btn theme-toggle" aria-label="Toggle Theme" title="切换深色/浅色模式">
+            <i class="fa-solid fa-sun icon-sun" aria-hidden="true"></i>
+            <i class="fa-solid fa-moon icon-moon" aria-hidden="true"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <main>
+    <!-- Hero / Intro Section -->
+    <section id="intro" class="intro">
+      <div class="container intro-content">
+        <div class="avatar-container">
+          <div class="avatar-glow"></div>
+          <img class="avatar" src="assets/images/avatar.svg" alt="个人头像" data-i18n="intro.avatarAlt">
+        </div>
+
+        <h1 class="gradient-text" data-i18n="intro.title">你好，我是 scy</h1>
+
+        <p class="subtitle" data-i18n="intro.desc">
+          大二在校生 · 电子信息工程本科在读<br>
+          深耕 STM32 嵌入式系统开发与底层驱动架构设计<br>
+          专注于机器人运动控制、机械臂与龙门架机构协同及整机系统联调
+        </p>
+
+        <div class="intro-contact-links"></div>
+      </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects" class="section-padding">
+      <div class="container">
+        <h2 data-i18n="sections.projects">个人项目</h2>
+        <div class="projects-grid"></div>
+      </div>
+    </section>
+
+    <!-- Writing / Notes Section -->
+    <section id="notes" class="section-padding">
+      <div class="container">
+        <h2 data-i18n="sections.notes">写作</h2>
+        <a href="thoughts.html" class="note-card reveal">
+          <span class="note-kicker" data-i18n="notes.kicker">长文 / 文档 · 2026</span>
+          <strong data-i18n="notes.title">我的代表文章 / 技术文档标题（待替换）</strong>
+          <span class="note-desc" data-i18n="notes.desc">这里可以放置你的代表性长文、技术总结、设计规范或 PDF/Word 文档下载入口。</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- Timeline Section -->
+    <section id="timeline" class="section-padding">
+      <div class="container">
+        <h2 data-i18n="sections.timeline">经历时间轴</h2>
+        <div class="timeline-container"></div>
+      </div>
+    </section>
+
+    <!-- Tech Stack Section -->
+    <section id="skills" class="section-padding">
+      <div class="container">
+        <h2 data-i18n="sections.skills">技术栈</h2>
+        <div class="skills-wrapper"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <p data-i18n="footer.copyright">© 2026 scy · 嵌入式开发 / 机器人运控 / 机械臂与龙门架</p>
+    </div>
+  </footer>
+
+  <script src="assets/js/i18n.js"></script>
+  <script src="assets/js/main.js"></script>
+</body>
+</html>

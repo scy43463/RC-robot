@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>文章 / 文档 | scy</title>
+  <link rel="stylesheet" href="assets/css/style.css">
+  <script>
+    (function () {
+      var saved = localStorage.getItem("theme");
+      if (saved === "light" || saved === "dark") {
+        document.documentElement.setAttribute("data-theme", saved);
+      }
+    })();
+  </script>
+</head>
+<body>
+  <header class="nav">
+    <div class="nav-inner">
+      <a href="index.html" class="logo">s<span class="logo-accent">cy</span></a>
+      <nav class="nav-links">
+        <a href="index.html">首页</a>
+        <a href="projects.html">项目</a>
+        <a href="thoughts.html" class="active">文章</a>
+      </nav>
+      <div class="nav-spacer"></div>
+      <div class="nav-right">
+        <a class="nav-ext" href="https://github.com/scy43463" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+        <button type="button" class="sub-theme-btn" id="subThemeToggle" aria-label="切换主题" title="切换深色/浅色模式">◐</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container essay">
+    <header class="essay-head">
+      <span class="kicker">长文 / 文档 · 2026</span>
+      <h1>我的代表文章 / 技术文档标题</h1>
+      <p class="lede">这里是一段精炼的导语，概括这篇文章、技术报告、设计规范或简历附件的核心内容与适用读者。</p>
+      <div class="essay-meta">
+        <span>2026 年</span>
+        <span>scy 著</span>
+        <span>PDF / Word（待替换）</span>
+      </div>
+    </header>
+
+    <section class="essay-body">
+      <a class="doc-btn" href="#toc">下载全文 / 查看附件（待替换）</a>
+
+      <h2 id="toc">目录</h2>
+      <ul class="doc-toc">
+        <li><span>第一章</span><div>背景与目标 —— 问题定义、核心动机与整体思路</div></li>
+        <li><span>第二章</span><div>系统架构 —— 模块划分、技术选型与关键接口</div></li>
+        <li><span>第三章</span><div>核心实现 —— 难点拆解、算法/设计细节与工程实践</div></li>
+        <li><span>第四章</span><div>评测与结果 —— 实验数据、对比分析与复盘总结</div></li>
+        <li><span>附录</span><div>参考资料、版本记录与致谢</div></li>
+      </ul>
+    </section>
+
+    <div class="essay-foot">
+      <a href="index.html">← 返回首页</a>
+      <a href="projects.html">看项目 →</a>
+    </div>
+  </main>
+
+  <footer class="site">
+    <span>© 2026 scy</span>
+    <div class="foot-links">
+      <a href="https://github.com/scy43463" target="_blank" rel="noopener noreferrer">GitHub</a>
+      <a href="https://space.bilibili.com/" target="_blank" rel="noopener noreferrer">Bilibili</a>
+      <a href="mailto:your-email@example.com">Email</a>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var btn = document.getElementById("subThemeToggle");
+      if (!btn) return;
+      btn.addEventListener("click", function () {
+        var cur = document.documentElement.getAttribute("data-theme") || "dark";
+        var next = cur === "dark" ? "light" : "dark";
+        document.documentElement.setAttribute("data-theme", next);
+        localStorage.setItem("theme", next);
+      });
+    })();
+  </script>
+</body>
+</html>
