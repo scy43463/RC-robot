@@ -18,10 +18,10 @@
           detailLabel: "实机视频"
         },
         p2: {
-          title: "代表项目二（线稿 / 设计风）",
-          desc: "支持像参考站一样的线稿/CAD 风格封面（深色模式下自动反色适配），适合展示算法、结构设计、硬件原理或架构图类作品。",
-          codeLabel: "项目仓库",
-          detailLabel: "查看详情"
+          title: "2R 机械臂 MATLAB 运动学与动力学前馈仿真",
+          desc: "基于 LGRobotSystem 实机辨识参数（L1=350 mm, L2=147 mm），在 MATLAB R2024b 中构建 2R 机械臂可达工作空间、6 参数相位重力力矩场、INIT→PICK→HOME 二次贝塞尔抓取周期及「重力 + 刚体动力学 + 库仑摩擦」前馈力矩分解仿真，验证全周期峰值力矩（τ1=5.70 N·m, τ2=1.18 N·m）与平滑性。",
+          codeLabel: "stm32-robot-control",
+          detailLabel: "查看仿真详情"
         },
         p3: {
           title: "代表项目三（仿真 / 演示）",
@@ -67,10 +67,10 @@
           detailLabel: "Hardware Video"
         },
         p2: {
-          title: "Featured Project 02 (Lineart / CAD)",
-          desc: "Supports lineart/CAD-style thumbnails with automatic dark-mode inversion, ideal for algorithms, mechanical/hardware schematics, or system diagrams.",
-          codeLabel: "Repository",
-          detailLabel: "View Details"
+          title: "2R Robotic Arm MATLAB Kinematics & Dynamics Feedforward Simulation",
+          desc: "Built in MATLAB R2024b using bench-identified LGRobotSystem parameters (L1=350 mm, L2=147 mm): simulates reachable workspace, 6-parameter phase gravity torque field, INIT→PICK→HOME quadratic Bezier grasp cycle, and full feedforward torque decomposition (gravity + rigid-body M(q)ddq+C(q,dq)dq + Coulomb friction; peak τ1=5.70 N·m, τ2=1.18 N·m).",
+          codeLabel: "stm32-robot-control",
+          detailLabel: "View Simulation"
         },
         p3: {
           title: "Featured Project 03 (Demo / Eval)",

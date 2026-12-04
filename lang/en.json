@@ -33,10 +33,10 @@
       "detailLabel": "Hardware Video"
     },
     "p2": {
-      "title": "Featured Project 02 (Lineart / CAD)",
-      "desc": "Supports lineart/CAD-style thumbnails with automatic dark-mode inversion, ideal for algorithms, mechanical/hardware schematics, or system diagrams.",
-      "codeLabel": "Repository",
-      "detailLabel": "View Details"
+      "title": "2R Robotic Arm MATLAB Kinematics & Dynamics Feedforward Simulation",
+      "desc": "Built in MATLAB R2024b using bench-identified LGRobotSystem parameters (L1=350 mm, L2=147 mm): simulates reachable workspace, 6-parameter phase gravity torque field, INIT→PICK→HOME quadratic Bezier grasp cycle, and full feedforward torque decomposition (gravity + rigid-body M(q)ddq+C(q,dq)dq + Coulomb friction; peak τ1=5.70 N·m, τ2=1.18 N·m).",
+      "codeLabel": "stm32-robot-control",
+      "detailLabel": "View Simulation"
     },
     "p3": {
       "title": "Featured Project 03 (Demo / Eval)",

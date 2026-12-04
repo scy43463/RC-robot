@@ -28,12 +28,12 @@
       id: "project-2",
       titleKey: "projects.p2.title",
       descKey: "projects.p2.desc",
-      thumbnail: "assets/images/project-2.svg",
-      lineart: true,
-      tags: ["Algorithm", "CAD / Lineart", "Prototype", "Deployment"],
+      thumbnail: "assets/images/matlab-arm-sim.png",
+      lineart: false,
+      tags: ["MATLAB", "2R Kinematics", "Gravity ID", "Bezier", "Dynamics FF"],
       actions: [
-        { labelKey: "projects.p2.codeLabel", href: "https://github.com/your-username", icon: "fa-brands fa-github", external: true },
-        { labelKey: "projects.p2.detailLabel", href: "projects.html#project-2", icon: "fa-solid fa-play", external: false }
+        { labelKey: "projects.p2.codeLabel", href: "https://github.com/scy43463/stm32-robot-control", icon: "fa-brands fa-github", external: true },
+        { labelKey: "projects.p2.detailLabel", href: "projects.html#project-2", icon: "fa-solid fa-chart-line", external: false }
       ]
     },
     {

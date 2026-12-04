@@ -64,58 +64,67 @@
       </div>
     </article>
 
-    <!-- Project 2 with Benchmark Table -->
+    <!-- Project 2: MATLAB Arm Kinematics & Dynamics Simulation -->
     <article id="project-2" class="proj">
       <div class="proj-head">
-        <h2>代表项目二（线稿 / 设计风）</h2>
-        <div class="proj-meta">算法 / 结构 / 设计 · 2026</div>
+        <h2>2R 机械臂 MATLAB 运动学与动力学前馈仿真</h2>
+        <div class="proj-meta">MATLAB R2024b · LGRobotSystem 参数辨识与轨迹仿真 · 仿真验证</div>
       </div>
-      <div class="proj-cols">
-        <div class="proj-media">
-          <img class="lineart" src="assets/images/project-2.svg" alt="代表项目二封面">
+      <div class="proj-media" style="margin-bottom: 18px;">
+        <img src="assets/images/matlab-arm-sim.png" alt="LGRobotSystem 2R 机械臂 MATLAB 仿真四联图">
+      </div>
+      <div class="proj-desc">
+        <p>直接基于固件 <code>arm_kin.h</code> / <code>arm_task.h</code> 中的实测几何与辨识参数（L<sub>1</sub> = 350 mm、L<sub>2</sub> = 147 mm），在 MATLAB R2024b 中复现了完整抓取周期（<code>INIT → PICK → 吸附 → HOME</code>）的运动学求解与动力学前馈力矩计算：</p>
+        <p><strong>① 工作空间与贝塞尔轨迹</strong>：绘制软限位可达包络（r ∈ [203, 497] mm），Phase 1 采用关节空间五次多项式避开伸直奇异边界，Phase 3 采用笛卡尔二次贝塞尔曲线结合解析逆解平滑抬升。<br>
+        <strong>② 6 参数相位重力场</strong>：基于实机双向扫频辨识得到的 6 系数相位模型绘制 τ<sub>1</sub>(q<sub>1</sub>, q<sub>2</sub>) 等高线场，无需修改运动学零位即可消除质心偏置误差。<br>
+        <strong>③ 关节规划与 ④ 前馈分解</strong>：分解展示重力前馈 τ<sub>grav</sub>、刚体惯量/科氏力前馈 M(q)q̈ + C(q,q̇)q̇ 与平滑库仑摩擦 f<sub>c</sub>·tanh(q̇/ε)，为 STM32 端 <code>T = τ_ff + Kp·e + Kd·ė</code> 控制律提供离线验证。</p>
+        <div class="tags">
+          <span class="tag sim">仿真</span>
+          <span class="tag">MATLAB</span>
+          <span class="tag">2R 运动学</span>
+          <span class="tag">6参数重力辨识</span>
+          <span class="tag">贝塞尔规划</span>
+          <span class="tag">动力学前馈</span>
         </div>
-        <div class="proj-desc">
-          <p>在这里介绍项目二的设计思路、关键参数与迭代过程。下方预留了与参考站一致的指标对比表格结构，适合放实验数据或性能评测结果。</p>
-          <div class="tags">
-            <span class="tag sim">仿真 / 评测</span>
-            <span class="tag">Algorithm</span>
-            <span class="tag">Prototype</span>
-            <span class="tag">Deployment</span>
-          </div>
-          <a class="repo-link" href="https://github.com/your-username" target="_blank" rel="noopener noreferrer">→ Project-02 Repo</a>
-        </div>
+        <a class="repo-link" href="https://github.com/scy43463/stm32-robot-control" target="_blank" rel="noopener noreferrer">→ stm32-robot-control</a>
       </div>
 
       <div class="proj-sub">
-        <h3>核心指标 / 评测结果（示例表格）</h3>
+        <h3>实机辨识参数与仿真关键指标</h3>
         <div class="tbl-wrap">
           <table class="tbl">
             <thead>
               <tr>
-                <th>测试场景</th>
-                <th>指标 A</th>
-                <th>指标 B</th>
-                <th>结果</th>
+                <th>项目</th>
+                <th>模型 / 参数来源</th>
+                <th>关键数值</th>
+                <th>验证说明</th>
               </tr>
             </thead>
             <tbody>
               <tr>
-                <td>场景 1（基准）</td>
-                <td>1.0x</td>
-                <td>99.2%</td>
-                <td>通过</td>
+                <td>连杆几何与工作空间</td>
+                <td><code>arm_kin.h</code> 实测</td>
+                <td>L1 = 350 mm，L2 = 147 mm</td>
+                <td>可达半径 203 – 497 mm</td>
               </tr>
               <tr>
-                <td>场景 2（进阶）</td>
-                <td>1.5x</td>
-                <td>97.8%</td>
-                <td>通过</td>
+                <td>6 参数相位重力模型</td>
+                <td>23 姿态双向扫频辨识</td>
+                <td>ga = 5.13 N·m，gb = 1.71 N·m</td>
+                <td>拟合残差 RMS 0.28 N·m</td>
               </tr>
               <tr>
-                <td>场景 3（极限）</td>
-                <td>2.0x</td>
-                <td>95.4%</td>
-                <td>通过</td>
+                <td>刚体动力学前馈</td>
+                <td>高速激励辨识 (1488 采样)</td>
+                <td>m1 = 0.430 kg，m2 = 1.276 kg</td>
+                <td>高速运动残差降低 26%</td>
+              </tr>
+              <tr>
+                <td>抓取周期峰值前馈力矩</td>
+                <td>MATLAB R2024b 仿真 (2.1 s)</td>
+                <td>J1 峰值 5.70 N·m / J2 峰值 1.18 N·m</td>
+                <td>远低于 12 N·m 限幅，全程无突变</td>
               </tr>
             </tbody>
           </table>
