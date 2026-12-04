@@ -60,7 +60,7 @@
     "t1": {
       "date": "2026.09 – 2026.12",
       "title": "ROBOCON 2027 \"Nvwa Mending the Sky\" Autonomous Robot · Motion Control",
-      "desc": "Developed and tuned full-machine motion control for the ROBOCON 2027 autonomous robot, covering Mecanum chassis, 2-axis Robstride robotic arm, and gantry mechanism coordination."
+      "desc": "Developed and tuned full-machine motion control for the ROBOCON 2027 autonomous robot, covering Mecanum omnidirectional chassis, 4-step stair-climbing tuning, 2-axis Robstride robotic arm, and gantry mechanism coordination."
     },
     "t2": {
       "date": "2025.10",

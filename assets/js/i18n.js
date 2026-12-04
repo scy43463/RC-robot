@@ -42,7 +42,7 @@
         desc: "这里可以放置你的代表性长文、技术总结、设计规范或 PDF/Word 文档下载入口。"
       },
       timeline: {
-        t1: { date: "2026.09 – 2026.12", title: "ROBOCON 2027「女娲补天」全自动机器人 · 运动控制", desc: "负责 ROBOCON 2027 赛季「女娲补天」全自动机器人的运动控制与整机联调，涵盖全向麦轮底盘、灵足电机 2 轴机械臂及龙门架机构协同控制。" },
+        t1: { date: "2026.09 – 2026.12", title: "ROBOCON 2027「女娲补天」全自动机器人 · 运动控制", desc: "负责 ROBOCON 2027 赛季「女娲补天」全自动机器人的运动控制与整机联调，涵盖全向麦轮底盘、麦轮全向机器人攀爬 4 阶楼梯调试、灵足电机 2 轴机械臂及龙门架机构协同控制。" },
         t2: { date: "2025.10", title: "加入桂林航天工业学院机器人实验室", desc: "从嵌入式软件起步，逐步深入传统运动控制领域（运动学解算、PID 闭环控制与底层驱动调试）。" },
         t3: { date: "2025.09", title: "入学桂林航天工业学院", desc: "电子信息工程本科在读。" }
       },
@@ -91,7 +91,7 @@
         desc: "Highlight a flagship essay, technical whitepaper, design spec, or downloadable document here."
       },
       timeline: {
-        t1: { date: "2026.09 – 2026.12", title: "ROBOCON 2027 \"Nvwa Mending the Sky\" Autonomous Robot · Motion Control", desc: "Developed and tuned full-machine motion control for the ROBOCON 2027 autonomous robot, covering Mecanum chassis, 2-axis Robstride robotic arm, and gantry mechanism coordination." },
+        t1: { date: "2026.09 – 2026.12", title: "ROBOCON 2027 \"Nvwa Mending the Sky\" Autonomous Robot · Motion Control", desc: "Developed and tuned full-machine motion control for the ROBOCON 2027 autonomous robot, covering Mecanum omnidirectional chassis, 4-step stair-climbing tuning, 2-axis Robstride robotic arm, and gantry mechanism coordination." },
         t2: { date: "2025.10", title: "Joined GUAT Robotics Laboratory", desc: "Started from embedded firmware development and progressed into classical motion control (kinematics modeling, closed-loop PID control, and low-level driver tuning)." },
         t3: { date: "2025.09", title: "Enrolled at Guilin University of Aerospace Technology", desc: "B.Eng. student in Electronic Information Engineering." }
       },
