@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>scy | 个人作品集</title>
   <link rel="stylesheet" href="https://cdn.bootcdn.net/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-  <link rel="stylesheet" href="assets/css/home.css?v=bento4">
+  <link rel="stylesheet" href="assets/css/home.css?v=air1">
   <script>
     (function () {
       var saved = localStorage.getItem("theme");
@@ -66,39 +66,44 @@
       </div>
     </section>
 
-    <!-- 2-Column Bento Projects Section -->
+    <!-- Projects Section (Hierarchical: Featured Flagship + Spacious Grid) -->
     <section id="projects" class="section-padding">
       <div class="container">
         <div class="section-header">
+          <span class="section-eyebrow">01 / SELECTED WORKS</span>
           <h2 data-i18n="sections.projects">个人项目</h2>
         </div>
         <div class="projects-grid"></div>
       </div>
     </section>
 
-    <!-- Side-by-Side Timeline & Tech Stack Bento -->
+    <!-- Dedicated Timeline Section -->
     <section id="timeline" class="section-padding">
-      <div class="container dual-bento">
-        <div class="bento-box">
-          <div class="section-header">
-            <h2 data-i18n="sections.timeline">经历时间轴</h2>
-          </div>
-          <div class="timeline-container"></div>
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow">02 / JOURNEY</span>
+          <h2 data-i18n="sections.timeline">经历时间轴</h2>
         </div>
-
-        <div id="skills" class="bento-box">
-          <div class="section-header">
-            <h2 data-i18n="sections.skills">技术栈</h2>
-          </div>
-          <div class="skills-wrapper"></div>
-        </div>
+        <div class="timeline-container"></div>
       </div>
     </section>
 
-    <!-- Writing / Notes Banner -->
+    <!-- Dedicated Tech Stack Section -->
+    <section id="skills" class="section-padding">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow">03 / CAPABILITIES</span>
+          <h2 data-i18n="sections.skills">技术栈</h2>
+        </div>
+        <div class="skills-wrapper"></div>
+      </div>
+    </section>
+
+    <!-- Writing / Notes Section -->
     <section id="notes" class="section-padding">
       <div class="container">
         <div class="section-header">
+          <span class="section-eyebrow">04 / WRITING</span>
           <h2 data-i18n="sections.notes">写作</h2>
         </div>
         <a href="thoughts.html" class="note-card reveal">
