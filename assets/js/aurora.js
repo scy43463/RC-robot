@@ -50,8 +50,29 @@
     return document.documentElement.getAttribute("data-theme") !== "light";
   }
 
+  function getPalette() {
+    return document.documentElement.getAttribute("data-palette") || "default";
+  }
+
   function drawSkyGlow(t, dark) {
+    const pal = getPalette();
     ctx.save();
+    let c1 = dark ? "rgba(16, 185, 129, 0.16)" : "rgba(16, 185, 129, 0.10)";
+    let c2 = dark ? "rgba(139, 92, 246, 0.16)" : "rgba(124, 58, 237, 0.08)";
+    if (pal === "amber") {
+      c1 = "rgba(249, 115, 22, 0.22)";
+      c2 = "rgba(56, 189, 248, 0.14)";
+    } else if (pal === "cyber") {
+      c1 = "rgba(236, 72, 153, 0.24)";
+      c2 = "rgba(139, 92, 246, 0.24)";
+    } else if (pal === "pearl") {
+      c1 = "rgba(56, 189, 248, 0.16)";
+      c2 = "rgba(236, 72, 153, 0.12)";
+    } else if (pal === "vivid") {
+      c1 = "rgba(16, 185, 129, 0.28)";
+      c2 = "rgba(139, 92, 246, 0.26)";
+    }
+
     const g1 = ctx.createRadialGradient(
       width * (0.28 + 0.04 * Math.sin(t * 0.18)) + smoothX * 18,
       height * 0.18 + smoothY * 10,
@@ -60,8 +81,7 @@
       height * 0.24,
       Math.max(width, height) * 0.58
     );
-    g1.addColorStop(0, dark ? "rgba(16, 185, 129, 0.16)" : "rgba(16, 185, 129, 0.10)");
-    g1.addColorStop(0.5, dark ? "rgba(20, 184, 166, 0.06)" : "rgba(20, 184, 166, 0.04)");
+    g1.addColorStop(0, c1);
     g1.addColorStop(1, "rgba(0, 0, 0, 0)");
     ctx.fillStyle = g1;
     ctx.fillRect(0, 0, width, height);
@@ -74,8 +94,7 @@
       height * 0.20,
       Math.max(width, height) * 0.52
     );
-    g2.addColorStop(0, dark ? "rgba(139, 92, 246, 0.16)" : "rgba(124, 58, 237, 0.08)");
-    g2.addColorStop(0.55, dark ? "rgba(56, 189, 248, 0.06)" : "rgba(56, 189, 248, 0.04)");
+    g2.addColorStop(0, c2);
     g2.addColorStop(1, "rgba(0, 0, 0, 0)");
     ctx.fillStyle = g2;
     ctx.fillRect(0, 0, width, height);
@@ -228,9 +247,30 @@
     }
   ];
 
+  const PALETTE_CURTAINS = {
+    amber: [
+      { baseY: 0.34, amp: 48, freq: 1.7, speed: 0.28, tilt: -65, curtainH: 260, colTop: "234, 88, 12",   colMid: "249, 115, 22", colRim: "251, 191, 36", alphaDark: 0.34, alphaLight: 0.14, phase: 0.2, parallax: 20 },
+      { baseY: 0.26, amp: 56, freq: 1.35, speed: -0.20, tilt: 55, curtainH: 235, colTop: "56, 189, 248",  colMid: "245, 158, 11", colRim: "251, 146, 60", alphaDark: 0.24, alphaLight: 0.11, phase: 2.4, parallax: -16 }
+    ],
+    cyber: [
+      { baseY: 0.34, amp: 52, freq: 1.7, speed: 0.28, tilt: -70, curtainH: 270, colTop: "236, 72, 153",  colMid: "168, 85, 247", colRim: "244, 114, 182", alphaDark: 0.36, alphaLight: 0.14, phase: 0.2, parallax: 22 },
+      { baseY: 0.25, amp: 60, freq: 1.35, speed: -0.22, tilt: 60, curtainH: 245, colTop: "56, 189, 248",  colMid: "139, 92, 246", colRim: "232, 121, 249", alphaDark: 0.30, alphaLight: 0.12, phase: 2.5, parallax: -18 }
+    ],
+    pearl: [
+      { baseY: 0.32, amp: 46, freq: 1.6, speed: 0.24, tilt: -55, curtainH: 240, colTop: "236, 72, 153",  colMid: "99, 102, 241", colRim: "6, 182, 212",  alphaDark: 0.18, alphaLight: 0.18, phase: 0.3, parallax: 18 },
+      { baseY: 0.24, amp: 52, freq: 1.4, speed: -0.18, tilt: 50, curtainH: 220, colTop: "168, 85, 247",  colMid: "56, 189, 248", colRim: "16, 185, 129", alphaDark: 0.15, alphaLight: 0.15, phase: 2.2, parallax: -14 }
+    ],
+    vivid: [
+      { baseY: 0.34, amp: 52, freq: 1.7, speed: 0.28, tilt: -70, curtainH: 280, colTop: "139, 92, 246",  colMid: "34, 211, 238", colRim: "16, 185, 129", alphaDark: 0.44, alphaLight: 0.16, phase: 0.2, parallax: 22 },
+      { baseY: 0.25, amp: 62, freq: 1.35, speed: -0.22, tilt: 60, curtainH: 260, colTop: "244, 114, 182", colMid: "167, 139, 250", colRim: "52, 211, 153", alphaDark: 0.36, alphaLight: 0.14, phase: 2.4, parallax: -16 },
+      { baseY: 0.42, amp: 36, freq: 2.3, speed: 0.19, tilt: -30, curtainH: 210, colTop: "56, 189, 248",  colMid: "52, 211, 153", colRim: "16, 185, 129", alphaDark: 0.28, alphaLight: 0.10, phase: 4.3, parallax: 12 }
+    ]
+  };
+
   function render(now) {
     const t = now * 0.001;
     const dark = isDark();
+    const pal = getPalette();
 
     smoothX += (mouseX - smoothX) * 0.04;
     smoothY += (mouseY - smoothY) * 0.04;
@@ -239,7 +279,8 @@
     drawSkyGlow(t, dark);
     drawStarsAndMeteor(t, dark);
 
-    for (const c of CURTAINS) {
+    const activeCurtains = PALETTE_CURTAINS[pal] || CURTAINS;
+    for (const c of activeCurtains) {
       drawAuroraCurtain(t, c, dark);
     }
 

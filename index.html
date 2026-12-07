@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="zh-CN" data-theme="dark">
+<html lang="zh-CN" data-theme="dark" data-palette="vivid">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -11,9 +11,18 @@
   <meta property="og:image" content="https://scy43463.github.io/RC-robot/assets/images/avatar.jpg">
   <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg">
   <link rel="stylesheet" href="https://cdn.bootcdn.net/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-  <link rel="stylesheet" href="assets/css/home.css?v=color1">
+  <link rel="stylesheet" href="assets/css/home.css?v=vivid1">
   <script>
     (function () {
+      var params = new URLSearchParams(window.location.search);
+      var pal = params.get("palette");
+      if (pal) {
+        document.documentElement.setAttribute("data-palette", pal);
+        if (pal === "pearl") {
+          document.documentElement.setAttribute("data-theme", "light");
+          return;
+        }
+      }
       var saved = localStorage.getItem("theme");
       if (saved === "light" || saved === "dark") {
         document.documentElement.setAttribute("data-theme", saved);
@@ -182,7 +191,7 @@
   <!-- Toast -->
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script src="assets/js/aurora.js?v=color1"></script>
+  <script src="assets/js/aurora.js?v=vivid1"></script>
   <script src="assets/js/arm-demo.js?v=wow1"></script>
   <script src="assets/js/i18n.js?v=pro1"></script>
   <script src="assets/js/main.js?v=wow1"></script>
