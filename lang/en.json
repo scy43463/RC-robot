@@ -13,10 +13,9 @@
     "title": "Hi, I'm scy",
     "desc": "Sophomore · B.Eng. in Electronic Information Engineering<br>Focused on STM32 Embedded Systems &amp; Low-Level Driver Architecture<br>Dedicated to Robot Motion Control, Manipulator &amp; Gantry Coordination, and Full-System Integration",
     "contacts": {
-      "email": "Email",
-      "github": "GitHub",
-      "bilibili": "Bilibili",
-      "videos": "Showcase"
+      "github": "GitHub Profile",
+      "repo": "Main Codebase",
+      "videos": "Hardware Demos"
     }
   },
   "sections": {
@@ -74,10 +73,10 @@
     }
   },
   "skills": {
-    "cat1": "Core Focus",
-    "cat2": "Engineering",
-    "cat3": "Design & Sim",
-    "cat4": "Tools & Workflow"
+    "cat1": "Embedded Firmware",
+    "cat2": "Motion & Control",
+    "cat3": "Actuators & Mech",
+    "cat4": "Simulation & Tools"
   },
   "footer": {
     "copyright": "© 2026 scy · Embedded Systems / Robot Control / Manipulator & Gantry"

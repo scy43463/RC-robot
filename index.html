@@ -4,8 +4,9 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>scy | 个人作品集</title>
+  <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg">
   <link rel="stylesheet" href="https://cdn.bootcdn.net/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-  <link rel="stylesheet" href="assets/css/home.css?v=air2">
+  <link rel="stylesheet" href="assets/css/home.css?v=pro1">
   <script>
     (function () {
       var saved = localStorage.getItem("theme");
@@ -32,7 +33,7 @@
         <li><a href="#intro" class="active" data-i18n="nav.home">首页</a></li>
         <li><a href="#projects" data-i18n="nav.projects">项目</a></li>
         <li><a href="#timeline" data-i18n="sections.timeline">经历时间轴</a></li>
-        <li><a href="thoughts.html" data-i18n="nav.thoughts">文章</a></li>
+        <li><a href="#skills" data-i18n="sections.skills">技术栈</a></li>
       </ul>
 
       <div class="nav-controls">
@@ -98,26 +99,6 @@
         <div class="skills-wrapper"></div>
       </div>
     </section>
-
-    <!-- Writing / Notes Section -->
-    <section id="notes" class="section-padding">
-      <div class="container">
-        <div class="section-header">
-          <span class="section-eyebrow">04 / WRITING</span>
-          <h2 data-i18n="sections.notes">写作</h2>
-        </div>
-        <a href="thoughts.html" class="note-card reveal">
-          <div>
-            <span class="note-kicker" data-i18n="notes.kicker">长文 / 文档 · 2026</span>
-            <strong data-i18n="notes.title">我的代表文章 / 技术文档标题（待替换）</strong>
-            <span class="note-desc" data-i18n="notes.desc">这里可以放置你的代表性长文、技术总结、设计规范或 PDF/Word 文档下载入口。</span>
-          </div>
-          <span class="note-arrow" aria-hidden="true">
-            <i class="fa-solid fa-arrow-right"></i>
-          </span>
-        </a>
-      </div>
-    </section>
   </main>
 
   <footer>
@@ -126,8 +107,24 @@
     </div>
   </footer>
 
+  <!-- Image Lightbox Modal -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="图片放大预览">
+    <button type="button" class="lightbox-close" id="lightboxClose" aria-label="关闭">
+      <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+    </button>
+    <img class="lightbox-img" id="lightboxImg" src="" alt="放大预览图">
+  </div>
+
+  <!-- Back to Top -->
+  <button type="button" class="back-to-top" id="backToTop" aria-label="返回顶部" title="返回顶部">
+    <i class="fa-solid fa-arrow-up" aria-hidden="true"></i>
+  </button>
+
+  <!-- Toast -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
   <script src="assets/js/aurora.js?v=bento3"></script>
-  <script src="assets/js/i18n.js?v=bento5"></script>
-  <script src="assets/js/main.js?v=bento5"></script>
+  <script src="assets/js/i18n.js?v=pro1"></script>
+  <script src="assets/js/main.js?v=pro1"></script>
 </body>
 </html>

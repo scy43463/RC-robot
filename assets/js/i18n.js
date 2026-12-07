@@ -7,7 +7,7 @@
         avatarAlt: "个人头像",
         title: "你好，我是 scy",
         desc: "大二在校生 · 电子信息工程本科在读<br>深耕 STM32 嵌入式系统开发与底层驱动架构设计<br>专注于机器人运动控制、机械臂与龙门架机构协同及整机系统联调",
-        contacts: { email: "邮箱", github: "GitHub", bilibili: "哔哩哔哩", videos: "项目展示" }
+        contacts: { github: "GitHub 主页", repo: "核心代码库", videos: "实机视频合集" }
       },
       sections: { projects: "个人项目", notes: "写作", timeline: "经历时间轴", skills: "技术栈" },
       projects: {
@@ -46,7 +46,7 @@
         t2: { date: "2025.10", title: "加入桂林航天工业学院机器人实验室", desc: "从嵌入式软件起步，逐步深入传统运动控制领域（运动学解算、PID 闭环控制与底层驱动调试）。" },
         t3: { date: "2025.09", title: "入学桂林航天工业学院", desc: "电子信息工程本科在读。" }
       },
-      skills: { cat1: "核心方向", cat2: "工程与算法", cat3: "设计与仿真", cat4: "软件与工具" },
+      skills: { cat1: "嵌入式底层", cat2: "运动与控制", cat3: "驱动与机构", cat4: "仿真与工具" },
       footer: { copyright: "© 2026 scy · 嵌入式开发 / 机器人运控 / 机械臂与龙门架" }
     },
     en: {
@@ -56,7 +56,7 @@
         avatarAlt: "Profile Avatar",
         title: "Hi, I'm scy",
         desc: "Sophomore · B.Eng. in Electronic Information Engineering<br>Focused on STM32 Embedded Systems &amp; Low-Level Driver Architecture<br>Dedicated to Robot Motion Control, Manipulator &amp; Gantry Coordination, and Full-System Integration",
-        contacts: { email: "Email", github: "GitHub", bilibili: "Bilibili", videos: "Showcase" }
+        contacts: { github: "GitHub Profile", repo: "Main Codebase", videos: "Hardware Demos" }
       },
       sections: { projects: "Projects", notes: "Writing", timeline: "Timeline", skills: "Tech Stack" },
       projects: {
@@ -95,7 +95,7 @@
         t2: { date: "2025.10", title: "Joined GUAT Robotics Laboratory", desc: "Started from embedded firmware development and progressed into classical motion control (kinematics modeling, closed-loop PID control, and low-level driver tuning)." },
         t3: { date: "2025.09", title: "Enrolled at Guilin University of Aerospace Technology", desc: "B.Eng. student in Electronic Information Engineering." }
       },
-      skills: { cat1: "Core Focus", cat2: "Engineering", cat3: "Design & Sim", cat4: "Tools & Workflow" },
+      skills: { cat1: "Embedded Firmware", cat2: "Motion & Control", cat3: "Actuators & Mech", cat4: "Simulation & Tools" },
       footer: { copyright: "© 2026 scy · Embedded Systems / Robot Control / Manipulator & Gantry" }
     }
   };

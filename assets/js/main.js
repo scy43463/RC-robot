@@ -1,12 +1,10 @@
 (() => {
   /* =========================================================
-     Portfolio Configuration & Data
-     发送你的作品后，直接修改这里的配置即可快速更新全站内容
+     Portfolio Configuration & Data (100% Real Robotics Works)
      ========================================================= */
   const CONTACT_LINKS = [
-    { key: "intro.contacts.email", href: "mailto:your-email@example.com", icon: "fa-solid fa-envelope", external: false },
     { key: "intro.contacts.github", href: "https://github.com/scy43463", icon: "fa-brands fa-github", external: true },
-    { key: "intro.contacts.bilibili", href: "https://space.bilibili.com/", icon: "fa-solid fa-tv", external: true },
+    { key: "intro.contacts.repo", href: "https://github.com/scy43463/stm32-robot-control", icon: "fa-solid fa-code-branch", external: true },
     { key: "intro.contacts.videos", href: "projects.html", icon: "fa-solid fa-video", external: false }
   ];
 
@@ -17,7 +15,14 @@
       descKey: "projects.p1.desc",
       videoPreview: "assets/videos/arm-gravity-comp.mp4#t=0.5",
       thumbnail: "assets/images/project-1.svg",
-      lineart: false,
+      badgeType: "real",
+      badgeZh: "实机 · 1x 无声",
+      badgeEn: "REAL · 1x MUTED",
+      metrics: [
+        { k: "辨识模型", v: "6 参数相位重力" },
+        { k: "拟合 RMS", v: "0.28 N·m" },
+        { k: "驱动", v: "灵足 Robstride" }
+      ],
       tags: ["STM32", "灵足电机", "2-DoF Arm", "Gravity Comp", "Gantry"],
       actions: [
         { labelKey: "projects.p1.codeLabel", href: "https://github.com/scy43463/stm32-robot-control", icon: "fa-brands fa-github", external: true },
@@ -29,7 +34,15 @@
       titleKey: "projects.p2.title",
       descKey: "projects.p2.desc",
       thumbnail: "assets/images/matlab-arm-sim.png",
-      lineart: false,
+      zoomable: true,
+      badgeType: "sim",
+      badgeZh: "MATLAB R2024b 仿真",
+      badgeEn: "MATLAB R2024b SIM",
+      metrics: [
+        { k: "可达半径", v: "203–497 mm" },
+        { k: "高速残差", v: "-26%" },
+        { k: "峰值前馈", v: "J1 5.70 / J2 1.18 N·m" }
+      ],
       tags: ["MATLAB", "2R Kinematics", "Gravity ID", "Bezier", "Dynamics FF"],
       actions: [
         { labelKey: "projects.p2.codeLabel", href: "https://github.com/scy43463/stm32-robot-control", icon: "fa-brands fa-github", external: true },
@@ -42,23 +55,18 @@
       descKey: "projects.p3.desc",
       videoPreview: "assets/videos/arm-grasp.mp4#t=0.6",
       thumbnail: "assets/images/project-3.svg",
-      lineart: false,
+      badgeType: "real",
+      badgeZh: "实机 · 1x 无声",
+      badgeEn: "REAL · 1x MUTED",
+      metrics: [
+        { k: "抓取周期", v: "INIT → PICK → HOME" },
+        { k: "单程规划", v: "0.90 s 贝塞尔" },
+        { k: "控制律", v: "全量前馈 + MIT" }
+      ],
       tags: ["Autonomous Grasp", "Bezier", "Analytic IK", "Dynamics FF", "STM32"],
       actions: [
         { labelKey: "projects.p3.codeLabel", href: "https://github.com/scy43463/stm32-robot-control", icon: "fa-brands fa-github", external: true },
         { labelKey: "projects.p3.detailLabel", href: "projects.html#project-3", icon: "fa-solid fa-play", external: false }
-      ]
-    },
-    {
-      id: "project-4",
-      titleKey: "projects.p4.title",
-      descKey: "projects.p4.desc",
-      thumbnail: "assets/images/project-4.svg",
-      lineart: false,
-      tags: ["Full Stack", "Hardware", "Real-time", "Control"],
-      actions: [
-        { labelKey: "projects.p4.codeLabel", href: "https://github.com/your-username", icon: "fa-brands fa-github", external: true },
-        { labelKey: "projects.p4.detailLabel", href: "projects.html#project-4", icon: "fa-solid fa-play", external: false }
       ]
     }
   ];
@@ -73,37 +81,37 @@
     {
       categoryKey: "skills.cat1",
       items: [
+        { name: "STM32H7", icon: "fa-solid fa-microchip" },
         { name: "C / C++", icon: "fa-solid fa-code" },
-        { name: "Python", icon: "fa-brands fa-python" },
-        { name: "STM32 / HAL", icon: "fa-solid fa-microchip" },
-        { name: "RTOS / Linux", icon: "fa-brands fa-linux" }
+        { name: "FreeRTOS", icon: "fa-solid fa-layer-group" },
+        { name: "FDCAN / RS485", icon: "fa-solid fa-right-left" }
       ]
     },
     {
       categoryKey: "skills.cat2",
       items: [
-        { name: "PyTorch", icon: "fa-solid fa-brain" },
-        { name: "OpenCV", icon: "fa-solid fa-eye" },
-        { name: "Control / Algo", icon: "fa-solid fa-sliders" },
-        { name: "Data Pipeline", icon: "fa-solid fa-diagram-project" }
+        { name: "PID / MIT 闭环", icon: "fa-solid fa-sliders" },
+        { name: "重力与动力学前馈", icon: "fa-solid fa-wave-square" },
+        { name: "DOB 负载观测器", icon: "fa-solid fa-bullseye" },
+        { name: "2R 运动学 / 贝塞尔", icon: "fa-solid fa-bezier-curve" }
       ]
     },
     {
       categoryKey: "skills.cat3",
       items: [
-        { name: "ROS 2", icon: "fa-solid fa-robot" },
-        { name: "MuJoCo / Sim", icon: "fa-solid fa-cube" },
-        { name: "MATLAB", icon: "fa-solid fa-wave-square" },
-        { name: "Figma / CAD", icon: "fa-solid fa-compass-drafting" }
+        { name: "灵足 Robstride", icon: "fa-solid fa-gear" },
+        { name: "2 轴机械臂", icon: "fa-solid fa-robot" },
+        { name: "三轴龙门架", icon: "fa-solid fa-arrows-up-down-left-right" },
+        { name: "全向麦轮 / 4阶爬梯", icon: "fa-solid fa-stairs" }
       ]
     },
     {
       categoryKey: "skills.cat4",
       items: [
-        { name: "Git", icon: "fa-brands fa-git-alt" },
-        { name: "Docker", icon: "fa-brands fa-docker" },
-        { name: "CMake", icon: "fa-solid fa-gears" },
-        { name: "VS Code", icon: "fa-solid fa-terminal" }
+        { name: "MATLAB R2024b", icon: "fa-solid fa-chart-area" },
+        { name: "CubeMX / CMake", icon: "fa-solid fa-gears" },
+        { name: "OpenOCD / SWD", icon: "fa-solid fa-terminal" },
+        { name: "Python / Git", icon: "fa-brands fa-git-alt" }
       ]
     }
   ];
@@ -150,10 +158,27 @@
     const container = document.querySelector(".projects-grid");
     if (!container || !window.i18n) return;
 
+    const isEn = window.i18n.getLang() === "en";
+
     container.innerHTML = PROJECTS.map((proj) => {
       const title = window.i18n.t(proj.titleKey, proj.id);
       const desc = window.i18n.t(proj.descKey, "");
-      const imgClass = proj.lineart ? "project-thumbnail project-thumbnail--lineart" : "project-thumbnail";
+      const badgeText = isEn ? proj.badgeEn : proj.badgeZh;
+      const badgeClass = proj.badgeType === "real" ? "media-badge media-badge--real" : "media-badge media-badge--sim";
+
+      const hintText = proj.videoPreview
+        ? (isEn ? "Hover to preview" : "悬停预览视频")
+        : (proj.zoomable ? (isEn ? "Click to zoom" : "点击放大查看") : "");
+
+      const mediaHtml = proj.videoPreview
+        ? `<video class="project-thumbnail" src="${proj.videoPreview}" muted loop playsinline preload="metadata" aria-label="${title}"></video>`
+        : `<img class="project-thumbnail" src="${proj.thumbnail}" alt="${title}" loading="lazy">`;
+
+      const metricsHtml = proj.metrics
+        ? `<div class="project-metrics">${proj.metrics
+            .map((m) => `<span class="project-metric">${m.k}: <strong>${m.v}</strong></span>`)
+            .join("")}</div>`
+        : "";
 
       const tagsHtml = proj.tags
         .map((tag) => `<span class="project-tag">${tag}</span>`)
@@ -172,24 +197,54 @@
         })
         .join("");
 
-      const mediaHtml = proj.videoPreview
-        ? `<video class="${imgClass}" src="${proj.videoPreview}" muted playsinline preload="metadata" aria-label="${title}"></video>`
-        : `<img class="${imgClass}" src="${proj.thumbnail}" alt="${title}" loading="lazy">`;
+      const wrapClass = proj.zoomable ? "project-thumbnail-wrapper is-zoomable" : "project-thumbnail-wrapper";
+      const zoomAttr = proj.zoomable ? ` data-zoom-src="${proj.thumbnail}"` : "";
 
       return `
         <article class="card project-card reveal">
-          <div class="project-thumbnail-wrapper">
+          <div class="${wrapClass}"${zoomAttr}>
+            <span class="${badgeClass}"><span class="media-badge-dot"></span>${badgeText}</span>
             ${mediaHtml}
+            ${hintText ? `<span class="media-hint">${hintText}</span>` : ""}
           </div>
           <div class="project-body">
             <h3>${title}</h3>
             <p>${desc}</p>
+            ${metricsHtml}
             <div class="project-tags">${tagsHtml}</div>
             <div class="project-actions">${actionsHtml}</div>
           </div>
         </article>
       `;
     }).join("");
+
+    bindProjectInteractions();
+  }
+
+  function bindProjectInteractions() {
+    // Hover-to-Play muted preview on video cards
+    document.querySelectorAll(".project-card").forEach((card) => {
+      const video = card.querySelector("video.project-thumbnail");
+      if (!video) return;
+      card.addEventListener("mouseenter", () => {
+        video.play().catch(() => {});
+      });
+      card.addEventListener("mouseleave", () => {
+        video.pause();
+      });
+    });
+
+    // Click-to-Zoom Lightbox on zoomable images
+    const lightbox = document.getElementById("lightbox");
+    const lightboxImg = document.getElementById("lightboxImg");
+    if (!lightbox || !lightboxImg) return;
+
+    document.querySelectorAll("[data-zoom-src]").forEach((el) => {
+      el.addEventListener("click", () => {
+        lightboxImg.src = el.getAttribute("data-zoom-src");
+        lightbox.classList.add("is-open");
+      });
+    });
   }
 
   function renderTimeline() {
@@ -238,16 +293,14 @@
   }
 
   /* =========================================================
-     Scroll Reveal & Smooth Anchor Scroll
+     Lightbox, ScrollSpy, Back-to-Top & Reveal
      ========================================================= */
   let revealObserver = null;
 
   function initRevealAnimations() {
-    if (revealObserver) {
-      revealObserver.disconnect();
-    }
+    if (revealObserver) revealObserver.disconnect();
 
-    const targets = document.querySelectorAll(".projects-grid .card, .timeline-item, .skill-category, .note-card");
+    const targets = document.querySelectorAll(".projects-grid .card, .timeline-item, .skill-category");
     if (!("IntersectionObserver" in window)) {
       targets.forEach((el) => el.classList.add("is-visible"));
       return;
@@ -262,31 +315,68 @@
           }
         });
       },
-      { threshold: 0.12, rootMargin: "0px 0px -8% 0px" }
+      { threshold: 0.1, rootMargin: "0px 0px -6% 0px" }
     );
 
     targets.forEach((el, index) => {
       el.classList.add("reveal");
-      el.style.setProperty("--reveal-delay", `${(index % 6) * 60}ms`);
+      el.style.setProperty("--reveal-delay", `${(index % 6) * 55}ms`);
       revealObserver.observe(el);
     });
   }
 
-  function initSmoothScroll() {
-    document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
+  function initLightbox() {
+    const lightbox = document.getElementById("lightbox");
+    const closeBtn = document.getElementById("lightboxClose");
+    if (!lightbox) return;
+
+    const close = () => lightbox.classList.remove("is-open");
+    if (closeBtn) closeBtn.addEventListener("click", close);
+    lightbox.addEventListener("click", (e) => {
+      if (e.target === lightbox) close();
+    });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") close();
+    });
+  }
+
+  function initScrollFeatures() {
+    const backToTop = document.getElementById("backToTop");
+    const sections = ["intro", "projects", "timeline", "skills"]
+      .map((id) => document.getElementById(id))
+      .filter(Boolean);
+    const navLinks = Array.from(document.querySelectorAll('.nav-links a[href^="#"]'));
+
+    if (backToTop) {
+      backToTop.addEventListener("click", () => {
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      });
+    }
+
+    const onScroll = () => {
+      const y = window.scrollY;
+      if (backToTop) backToTop.classList.toggle("is-visible", y > 420);
+
+      let currentId = "intro";
+      for (const sec of sections) {
+        if (y >= sec.offsetTop - 160) currentId = sec.id;
+      }
+      navLinks.forEach((link) => {
+        link.classList.toggle("active", link.getAttribute("href") === `#${currentId}`);
+      });
+    };
+
+    window.addEventListener("scroll", onScroll, { passive: true });
+    onScroll();
+
+    navLinks.forEach((anchor) => {
       anchor.addEventListener("click", (e) => {
         const hash = anchor.getAttribute("href");
-        if (!hash || hash === "#") return;
         const target = document.querySelector(hash);
         if (!target) return;
-
         e.preventDefault();
-        const top = target.getBoundingClientRect().top + window.scrollY - 80;
+        const top = target.getBoundingClientRect().top + window.scrollY - 88;
         window.scrollTo({ top, behavior: "smooth" });
-
-        document.querySelectorAll(".nav-links a").forEach((link) => {
-          link.classList.toggle("active", link.getAttribute("href") === hash);
-        });
       });
     });
   }
@@ -301,7 +391,8 @@
 
   document.addEventListener("DOMContentLoaded", () => {
     initTheme();
-    initSmoothScroll();
+    initLightbox();
+    initScrollFeatures();
   });
 
   document.addEventListener("i18nLoaded", renderAllDynamicSections);
