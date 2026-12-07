@@ -183,46 +183,46 @@
   const CURTAINS = [
     {
       baseY: 0.34,
-      amp: 48,
+      amp: 50,
       freq: 1.7,
       speed: 0.28,
       tilt: -70,
-      curtainH: 250,
-      colTop: "139, 92, 246",   // Arctic Violet
-      colMid: "45, 212, 191",   // Glacial Cyan
-      colRim: "16, 185, 129",   // Bright Emerald Rim
-      alphaDark: 0.22,
-      alphaLight: 0.10,
+      curtainH: 265,
+      colTop: "139, 92, 246",   // Rich Iris Violet
+      colMid: "56, 189, 248",   // Electric Sky Cyan
+      colRim: "16, 185, 129",   // Luminous Emerald Rim
+      alphaDark: 0.28,
+      alphaLight: 0.12,
       phase: 0.2,
       parallax: 22
     },
     {
-      baseY: 0.27,
-      amp: 58,
+      baseY: 0.26,
+      amp: 60,
       freq: 1.35,
       speed: -0.21,
       tilt: 60,
-      curtainH: 230,
-      colTop: "236, 72, 153",   // Faint Rose-Magenta Fringe
-      colMid: "139, 92, 246",   // Polar Violet
-      colRim: "52, 211, 153",   // Mint-Emerald Rim
-      alphaDark: 0.17,
-      alphaLight: 0.08,
+      curtainH: 245,
+      colTop: "244, 114, 182",  // Vibrant Aurora Rose-Magenta
+      colMid: "167, 139, 250",  // Luminous Polar Violet
+      colRim: "45, 212, 191",   // Bright Glacial Teal Rim
+      alphaDark: 0.23,
+      alphaLight: 0.10,
       phase: 2.4,
       parallax: -16
     },
     {
-      baseY: 0.41,
-      amp: 32,
+      baseY: 0.42,
+      amp: 34,
       freq: 2.3,
       speed: 0.19,
       tilt: -30,
-      curtainH: 180,
+      curtainH: 195,
       colTop: "56, 189, 248",   // Sky Cyan
-      colMid: "45, 212, 191",   // Teal
+      colMid: "52, 211, 153",   // Mint Emerald
       colRim: "16, 185, 129",   // Emerald
-      alphaDark: 0.14,
-      alphaLight: 0.07,
+      alphaDark: 0.18,
+      alphaLight: 0.08,
       phase: 4.3,
       parallax: 12
     }
