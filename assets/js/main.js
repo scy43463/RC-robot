@@ -300,7 +300,7 @@
   function initRevealAnimations() {
     if (revealObserver) revealObserver.disconnect();
 
-    const targets = document.querySelectorAll(".projects-grid .card, .timeline-item, .skill-category");
+    const targets = document.querySelectorAll(".arm-lab-card, .projects-grid .card, .timeline-item, .skill-category");
     if (!("IntersectionObserver" in window)) {
       targets.forEach((el) => el.classList.add("is-visible"));
       return;
