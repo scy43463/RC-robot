@@ -62,6 +62,48 @@ body {
   transition: background-color 0.25s ease, color 0.25s ease;
 }
 
+#aurora-canvas {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0.85;
+}
+
+header.nav, main.container, footer.site {
+  position: relative;
+  z-index: 1;
+}
+
+.sub-lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 2000;
+  background: rgba(5, 9, 15, 0.88);
+  backdrop-filter: blur(12px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  opacity: 0;
+  visibility: hidden;
+  cursor: zoom-out;
+  transition: opacity 0.22s ease, visibility 0.22s ease;
+}
+
+.sub-lightbox.is-open {
+  opacity: 1;
+  visibility: visible;
+}
+
+.sub-lightbox img {
+  max-width: min(94vw, 1380px);
+  max-height: 88vh;
+  border-radius: 12px;
+  border: 1px solid var(--accent);
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.65);
+}
+
 body::before {
   content: "";
   position: fixed;

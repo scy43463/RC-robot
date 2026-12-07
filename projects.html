@@ -4,7 +4,12 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>项目展示 | scy</title>
-  <link rel="stylesheet" href="assets/css/style.css?v=aurora2">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="项目实机与仿真展示 | scy">
+  <meta property="og:description" content="灵足 2 轴机械臂重力补偿实机视频、MATLAB R2024b 动力学仿真、机械臂自主贝塞尔抓取演示。">
+  <meta property="og:image" content="https://scy43463.github.io/RC-robot/assets/images/matlab-arm-sim.png">
+  <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg">
+  <link rel="stylesheet" href="assets/css/style.css?v=wow1">
   <script>
     (function () {
       var saved = localStorage.getItem("theme");
@@ -15,13 +20,15 @@
   </script>
 </head>
 <body>
+  <canvas id="aurora-canvas" aria-hidden="true"></canvas>
   <header class="nav">
     <div class="nav-inner">
       <a href="index.html" class="logo">s<span class="logo-accent">cy</span></a>
       <nav class="nav-links">
         <a href="index.html">首页</a>
         <a href="projects.html" class="active">项目</a>
-        <a href="thoughts.html">文章</a>
+        <a href="index.html#lab">机械臂演示</a>
+        <a href="index.html#timeline">经历</a>
       </nav>
       <div class="nav-spacer"></div>
       <div class="nav-right">
@@ -70,8 +77,8 @@
         <h2>2R 机械臂 MATLAB 运动学与动力学前馈仿真</h2>
         <div class="proj-meta">MATLAB R2024b · LGRobotSystem 参数辨识与轨迹仿真 · 仿真验证</div>
       </div>
-      <div class="proj-media" style="margin-bottom: 18px;">
-        <img src="assets/images/matlab-arm-sim.png" alt="LGRobotSystem 2R 机械臂 MATLAB 仿真四联图">
+      <div class="proj-media" style="margin-bottom: 18px; cursor: zoom-in;" id="simImgWrap">
+        <img src="assets/images/matlab-arm-sim.png" alt="LGRobotSystem 2R 机械臂 MATLAB 仿真四联图" title="点击全屏放大查看">
       </div>
       <div class="proj-desc">
         <p>直接基于固件 <code>arm_kin.h</code> / <code>arm_task.h</code> 中的实测几何与辨识参数（L<sub>1</sub> = 350 mm、L<sub>2</sub> = 147 mm），在 MATLAB R2024b 中复现了完整抓取周期（<code>INIT → PICK → 吸附 → HOME</code>）的运动学求解与动力学前馈力矩计算：</p>
@@ -161,52 +168,48 @@
       </div>
     </article>
 
-    <!-- Project 4 -->
-    <article id="project-4" class="proj">
-      <div class="proj-head">
-        <h2>代表项目四（综合工程）</h2>
-        <div class="proj-meta">全栈 / 综合实践 · 2025</div>
-      </div>
-      <div class="proj-media" style="margin-bottom: 18px;">
-        <img src="assets/images/project-4.svg" alt="代表项目四封面">
-      </div>
-      <div class="proj-desc">
-        <p>项目四的完整介绍区域，发送作品后可按实际数量自由增删或调整排版。</p>
-        <div class="tags">
-          <span class="tag real">实战</span>
-          <span class="tag">Full Stack</span>
-          <span class="tag">Hardware</span>
-          <span class="tag">Real-time</span>
-        </div>
-        <a class="repo-link" href="https://github.com/your-username" target="_blank" rel="noopener noreferrer">→ Project-04 Repo</a>
-      </div>
-    </article>
-
     <div class="back-row">
       <a href="index.html">← 返回首页</a>
-      <a href="thoughts.html">看文章 →</a>
+      <a href="index.html#lab">体验实时 2R 机械臂交互演示 →</a>
     </div>
   </main>
 
   <footer class="site">
-    <span>© 2026 scy</span>
+    <span>© 2026 scy · 嵌入式开发 / 机器人运控 / 机械臂与龙门架</span>
     <div class="foot-links">
-      <a href="https://github.com/scy43463" target="_blank" rel="noopener noreferrer">GitHub</a>
-      <a href="https://space.bilibili.com/" target="_blank" rel="noopener noreferrer">Bilibili</a>
-      <a href="mailto:your-email@example.com">Email</a>
+      <a href="https://github.com/scy43463" target="_blank" rel="noopener noreferrer">GitHub 主页</a>
+      <a href="https://github.com/scy43463/stm32-robot-control" target="_blank" rel="noopener noreferrer">stm32-robot-control</a>
     </div>
   </footer>
 
+  <!-- Fullscreen Lightbox for MATLAB figure -->
+  <div class="sub-lightbox" id="subLightbox">
+    <img id="subLightboxImg" src="" alt="全屏放大预览">
+  </div>
+
+  <script src="assets/js/aurora.js?v=bento3"></script>
   <script>
     (function () {
       var btn = document.getElementById("subThemeToggle");
-      if (!btn) return;
-      btn.addEventListener("click", function () {
-        var cur = document.documentElement.getAttribute("data-theme") || "dark";
-        var next = cur === "dark" ? "light" : "dark";
-        document.documentElement.setAttribute("data-theme", next);
-        localStorage.setItem("theme", next);
-      });
+      if (btn) {
+        btn.addEventListener("click", function () {
+          var cur = document.documentElement.getAttribute("data-theme") || "dark";
+          var next = cur === "dark" ? "light" : "dark";
+          document.documentElement.setAttribute("data-theme", next);
+          localStorage.setItem("theme", next);
+        });
+      }
+      var wrap = document.getElementById("simImgWrap");
+      var lb = document.getElementById("subLightbox");
+      var lbImg = document.getElementById("subLightboxImg");
+      if (wrap && lb && lbImg) {
+        wrap.addEventListener("click", function () {
+          lbImg.src = "assets/images/matlab-arm-sim.png";
+          lb.classList.add("is-open");
+        });
+        lb.addEventListener("click", function () { lb.classList.remove("is-open"); });
+        document.addEventListener("keydown", function (e) { if (e.key === "Escape") lb.classList.remove("is-open"); });
+      }
     })();
   </script>
 </body>

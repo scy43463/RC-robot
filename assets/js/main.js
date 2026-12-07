@@ -389,10 +389,41 @@
     initRevealAnimations();
   }
 
+  function initSpotlightAndTicker() {
+    // Cursor-tracking Aurora Spotlight on glass cards
+    document.addEventListener("pointermove", (e) => {
+      const card = e.target.closest(".project-card, .skill-category, .timeline-item");
+      if (!card) return;
+      const rect = card.getBoundingClientRect();
+      card.style.setProperty("--mx", `${e.clientX - rect.left}px`);
+      card.style.setProperty("--my", `${e.clientY - rect.top}px`);
+    }, { passive: true });
+
+    // Subtle cycling robotics status ticker in Hero
+    const tickerEl = document.getElementById("liveTickerText");
+    if (!tickerEl) return;
+    const phrases = [
+      "STM32H7 · 灵足 2R 机械臂重力补偿",
+      "MATLAB R2024b · 运动学与动力学前馈仿真",
+      "麦轮全向底盘 · 4 阶楼梯攀爬联调",
+      "三轴龙门架协同 · 0–600g 未知负载 DOB"
+    ];
+    let idx = 0;
+    setInterval(() => {
+      idx = (idx + 1) % phrases.length;
+      tickerEl.style.opacity = "0";
+      setTimeout(() => {
+        tickerEl.textContent = phrases[idx];
+        tickerEl.style.opacity = "1";
+      }, 240);
+    }, 3600);
+  }
+
   document.addEventListener("DOMContentLoaded", () => {
     initTheme();
     initLightbox();
     initScrollFeatures();
+    initSpotlightAndTicker();
   });
 
   document.addEventListener("i18nLoaded", renderAllDynamicSections);

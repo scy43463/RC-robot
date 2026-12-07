@@ -305,6 +305,241 @@ html:not([data-theme="dark"]) .theme-toggle .icon-moon { opacity: 0; transform: 
 [data-theme="dark"] .theme-toggle .icon-sun { opacity: 0; transform: translateY(-18px) rotate(-60deg); }
 [data-theme="dark"] .theme-toggle .icon-moon { opacity: 1; transform: translateY(0) rotate(0); color: #6ee7b7; }
 
+/* ---------- Hero Live Status Pill ---------- */
+.live-status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 16px;
+  border-radius: var(--radius-full);
+  background: var(--bg-surface);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid var(--border-light);
+  box-shadow: var(--shadow-sm);
+  font-size: 0.8rem;
+  font-family: var(--font-mono);
+  color: var(--text-muted);
+  margin-bottom: 24px;
+}
+
+.live-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--emerald);
+  box-shadow: 0 0 10px var(--emerald);
+  animation: live-pulse 2.2s ease-in-out infinite;
+}
+
+@keyframes live-pulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.45; transform: scale(0.85); }
+}
+
+.live-prefix {
+  color: var(--brand);
+  font-weight: 700;
+}
+
+.live-sep {
+  opacity: 0.45;
+}
+
+#liveTickerText {
+  transition: opacity 0.25s ease;
+}
+
+/* ---------- Interactive 2R Robotic Arm Lab ---------- */
+.lab-section {
+  padding-top: 28px;
+}
+
+.arm-lab-card {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(300px, 0.85fr);
+  background: var(--bg-surface);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-card);
+  overflow: hidden;
+  position: relative;
+}
+
+.arm-lab-card::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent 0%, var(--emerald) 25%, var(--cyan) 55%, var(--violet) 85%, transparent 100%);
+}
+
+.arm-canvas-wrap {
+  position: relative;
+  min-height: 360px;
+  background: var(--bg-panel);
+  border-right: 1px solid var(--border-light);
+}
+
+#arm-demo-canvas {
+  width: 100%;
+  height: 100%;
+  min-height: 360px;
+  display: block;
+  cursor: grab;
+  touch-action: none;
+}
+
+#arm-demo-canvas:active {
+  cursor: grabbing;
+}
+
+.arm-drag-tip {
+  position: absolute;
+  left: 16px;
+  bottom: 14px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: rgba(7, 11, 18, 0.72);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  color: #cbd5e1;
+  font-size: 0.75rem;
+  backdrop-filter: blur(8px);
+  pointer-events: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.arm-panel {
+  padding: 26px 28px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 18px;
+}
+
+.arm-panel-kicker {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: var(--brand);
+  margin-bottom: 8px;
+}
+
+.arm-panel-head p {
+  font-size: 0.86rem;
+  color: var(--text-muted);
+  line-height: 1.65;
+}
+
+.arm-panel-head code {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  padding: 1px 6px;
+  border-radius: 5px;
+  background: var(--bg-panel);
+  border: 1px solid var(--border-light);
+  color: var(--text-main);
+}
+
+.arm-readouts {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+}
+
+.arm-stat {
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: var(--bg-panel);
+  border: 1px solid var(--border-light);
+}
+
+.arm-stat--wide {
+  grid-column: 1 / -1;
+}
+
+.arm-stat span {
+  display: block;
+  font-size: 0.72rem;
+  color: var(--text-subtle);
+  margin-bottom: 3px;
+}
+
+.arm-stat strong {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 0.96rem;
+  font-weight: 700;
+  color: var(--text-main);
+}
+
+.arm-stat--accent strong {
+  color: var(--brand);
+}
+
+.arm-presets {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.arm-preset-btn {
+  padding: 7px 12px;
+  border-radius: 8px;
+  border: 1px solid var(--border-light);
+  background: var(--bg-panel);
+  color: var(--text-muted);
+  font-size: 0.8rem;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition: border-color 0.2s ease, color 0.2s ease, background-color 0.2s ease;
+}
+
+.arm-preset-btn:hover,
+.arm-preset-btn.is-active {
+  border-color: var(--brand);
+  background: var(--bg-active);
+  color: var(--brand);
+}
+
+/* ---------- Aurora Spotlight Hover Effect on Cards ---------- */
+.card.project-card,
+.skill-category,
+.timeline-item {
+  position: relative;
+}
+
+.card.project-card::after,
+.skill-category::after,
+.timeline-item::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  background: radial-gradient(
+    360px circle at var(--mx, 50%) var(--my, 50%),
+    rgba(52, 211, 153, 0.13),
+    transparent 65%
+  );
+}
+
+.card.project-card:hover::after,
+.skill-category:hover::after,
+.timeline-item:hover::after {
+  opacity: 1;
+}
+
 /* ---------- Classic Centered Hero over Live Arctic Aurora ---------- */
 .intro {
   padding: 104px 0 84px;
@@ -972,6 +1207,20 @@ footer {
 
 /* ---------- Responsive ---------- */
 @media (max-width: 960px) {
+  .arm-lab-card {
+    grid-template-columns: 1fr;
+  }
+
+  .arm-canvas-wrap {
+    border-right: none;
+    border-bottom: 1px solid var(--border-light);
+    min-height: 300px;
+  }
+
+  #arm-demo-canvas {
+    min-height: 300px;
+  }
+
   .projects-grid {
     gap: 26px;
   }

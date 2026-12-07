@@ -4,9 +4,14 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>scy | 个人作品集</title>
+  <meta name="description" content="scy · 电子信息工程本科在读 · STM32 嵌入式系统开发、灵足 2 轴机械臂重力补偿与贝塞尔轨迹控制、ROBOCON 2027 机器人运控作品集。">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="scy | 机器人运动控制与嵌入式作品集">
+  <meta property="og:description" content="STM32H7 · 灵足 2 轴机械臂重力补偿 · MATLAB 动力学仿真 · ROBOCON 2027 全自动机器人运控">
+  <meta property="og:image" content="https://scy43463.github.io/RC-robot/assets/images/avatar.jpg">
   <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg">
   <link rel="stylesheet" href="https://cdn.bootcdn.net/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-  <link rel="stylesheet" href="assets/css/home.css?v=pro1">
+  <link rel="stylesheet" href="assets/css/home.css?v=wow1">
   <script>
     (function () {
       var saved = localStorage.getItem("theme");
@@ -50,6 +55,13 @@
     <!-- Classic Centered Hero over Live Arctic Aurora -->
     <section id="intro" class="intro">
       <div class="container hero-grand">
+        <div class="live-status-pill" aria-label="Current Robotics Focus">
+          <span class="live-dot" aria-hidden="true"></span>
+          <span class="live-prefix">ROBOCON 2027</span>
+          <span class="live-sep" aria-hidden="true">·</span>
+          <span id="liveTickerText">STM32H7 · 灵足 2R 机械臂重力补偿</span>
+        </div>
+
         <div class="avatar-container">
           <div class="avatar-glow"></div>
           <img class="avatar" src="assets/images/avatar.jpg?v=3" alt="个人头像" data-i18n="intro.avatarAlt">
@@ -64,6 +76,60 @@
         </p>
 
         <div class="intro-contact-links"></div>
+      </div>
+    </section>
+
+    <!-- Signature Interactive 2R Robotic Arm Playground -->
+    <section id="lab" class="section-padding lab-section">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow">INTERACTIVE LAB · LGROBOTSYSTEM LIVE MODEL</span>
+          <h2>实时 2R 机械臂逆解与重力前馈演示</h2>
+        </div>
+
+        <div class="arm-lab-card reveal">
+          <div class="arm-canvas-wrap">
+            <canvas id="arm-demo-canvas"></canvas>
+            <span class="arm-drag-tip"><i class="fa-solid fa-hand-pointer" aria-hidden="true"></i> 在画布内拖动末端，实时解算逆运动学与重力力矩</span>
+          </div>
+
+          <div class="arm-panel">
+            <div class="arm-panel-head">
+              <span class="arm-panel-kicker">LIVE TELEMETRY · 1:1 固件参数</span>
+              <p>基于 <code>arm_kin.h</code> 实测杆长（L<sub>1</sub>=350 mm, L<sub>2</sub>=147 mm）与 6 参数相位重力辨识模型实时计算。</p>
+            </div>
+
+            <div class="arm-readouts">
+              <div class="arm-stat">
+                <span>关节角 q1</span>
+                <strong id="armValQ1">72.1°</strong>
+              </div>
+              <div class="arm-stat">
+                <span>关节角 q2</span>
+                <strong id="armValQ2">81.1°</strong>
+              </div>
+              <div class="arm-stat arm-stat--wide">
+                <span>末端坐标 (X, Y)</span>
+                <strong id="armValXY">(-23, 400) mm</strong>
+              </div>
+              <div class="arm-stat arm-stat--accent">
+                <span>重力前馈 τ1</span>
+                <strong id="armValT1">+2.14 N·m</strong>
+              </div>
+              <div class="arm-stat arm-stat--accent">
+                <span>重力前馈 τ2</span>
+                <strong id="armValT2">+0.86 N·m</strong>
+              </div>
+            </div>
+
+            <div class="arm-presets">
+              <button type="button" class="arm-preset-btn is-active" data-arm-preset="cycle"><i class="fa-solid fa-play" aria-hidden="true"></i> 自动抓取循环</button>
+              <button type="button" class="arm-preset-btn" data-arm-preset="init">INIT 待机</button>
+              <button type="button" class="arm-preset-btn" data-arm-preset="pick">PICK 抓取点</button>
+              <button type="button" class="arm-preset-btn" data-arm-preset="home">HOME 抬升</button>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -124,7 +190,8 @@
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <script src="assets/js/aurora.js?v=bento3"></script>
+  <script src="assets/js/arm-demo.js?v=wow1"></script>
   <script src="assets/js/i18n.js?v=pro1"></script>
-  <script src="assets/js/main.js?v=pro1"></script>
+  <script src="assets/js/main.js?v=wow1"></script>
 </body>
 </html>
