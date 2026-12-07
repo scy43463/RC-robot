@@ -85,8 +85,8 @@
    4 Signature Color Palettes (Preview & Selection)
    ========================================================= */
 
-/* Palette 1: Industrial Robotics Amber x Titanium */
-[data-palette="amber"] {
+/* Palette 1: Industrial Robotics Amber x Titanium (Dark mode) */
+[data-theme="dark"][data-palette="amber"] {
   --bg-body: #0c0d10;
   --bg-surface: rgba(24, 24, 29, 0.78);
   --bg-surface-strong: rgba(30, 31, 37, 0.92);
@@ -113,15 +113,15 @@
   --shadow-hover: 0 20px 52px rgba(249, 115, 22, 0.22);
 }
 
-[data-palette="amber"] .card.project-card {
+[data-theme="dark"][data-palette="amber"] .card.project-card {
   border-color: rgba(251, 146, 60, 0.22);
 }
-[data-palette="amber"] .project-tag:nth-child(3n+1) { background: rgba(249, 115, 22, 0.15); border-color: rgba(251, 146, 60, 0.36); color: #fdba74; }
-[data-palette="amber"] .project-tag:nth-child(3n+2) { background: rgba(245, 158, 11, 0.14); border-color: rgba(251, 191, 36, 0.34); color: #fde68a; }
-[data-palette="amber"] .project-tag:nth-child(3n)   { background: rgba(56, 189, 248, 0.13); border-color: rgba(56, 189, 248, 0.32); color: #7dd3fc; }
+[data-theme="dark"][data-palette="amber"] .project-tag:nth-child(3n+1) { background: rgba(249, 115, 22, 0.15); border-color: rgba(251, 146, 60, 0.36); color: #fdba74; }
+[data-theme="dark"][data-palette="amber"] .project-tag:nth-child(3n+2) { background: rgba(245, 158, 11, 0.14); border-color: rgba(251, 191, 36, 0.34); color: #fde68a; }
+[data-theme="dark"][data-palette="amber"] .project-tag:nth-child(3n)   { background: rgba(56, 189, 248, 0.13); border-color: rgba(56, 189, 248, 0.32); color: #7dd3fc; }
 
-/* Palette 2: Cyber Violet x Neon Rose */
-[data-palette="cyber"] {
+/* Palette 2: Cyber Violet x Neon Rose (Dark mode) */
+[data-theme="dark"][data-palette="cyber"] {
   --bg-body: #090614;
   --bg-surface: rgba(22, 14, 42, 0.74);
   --bg-surface-strong: rgba(28, 18, 52, 0.90);
@@ -148,9 +148,9 @@
   --shadow-hover: 0 20px 52px rgba(217, 70, 239, 0.24);
 }
 
-[data-palette="cyber"] .project-tag:nth-child(3n+1) { background: rgba(236, 72, 153, 0.15); border-color: rgba(244, 114, 182, 0.38); color: #f9a8d4; }
-[data-palette="cyber"] .project-tag:nth-child(3n+2) { background: rgba(168, 85, 247, 0.16); border-color: rgba(192, 132, 252, 0.38); color: #d8b4fe; }
-[data-palette="cyber"] .project-tag:nth-child(3n)   { background: rgba(34, 211, 238, 0.14); border-color: rgba(56, 189, 248, 0.34); color: #67e8f9; }
+[data-theme="dark"][data-palette="cyber"] .project-tag:nth-child(3n+1) { background: rgba(236, 72, 153, 0.15); border-color: rgba(244, 114, 182, 0.38); color: #f9a8d4; }
+[data-theme="dark"][data-palette="cyber"] .project-tag:nth-child(3n+2) { background: rgba(168, 85, 247, 0.16); border-color: rgba(192, 132, 252, 0.38); color: #d8b4fe; }
+[data-theme="dark"][data-palette="cyber"] .project-tag:nth-child(3n)   { background: rgba(34, 211, 238, 0.14); border-color: rgba(56, 189, 248, 0.34); color: #67e8f9; }
 
 /* Palette 3: Glacial Pearl White x Iridescent Prism Glass */
 [data-palette="pearl"] {
@@ -186,8 +186,8 @@
   box-shadow: 0 12px 32px rgba(79, 70, 229, 0.06), 0 1px 0 rgba(255, 255, 255, 0.9) inset;
 }
 
-/* Palette 4: Vivid High-Luminance Arctic Aurora + Iridescent Borders */
-[data-palette="vivid"] {
+/* Palette 4: Vivid High-Luminance Arctic Aurora (Dark + Clean Light Pair) */
+[data-theme="dark"][data-palette="vivid"] {
   --bg-body: #050a14;
   --bg-surface: rgba(11, 22, 38, 0.68);
   --bg-surface-strong: rgba(14, 28, 48, 0.86);
@@ -198,9 +198,20 @@
   --shadow-hover: 0 20px 56px rgba(34, 211, 238, 0.24);
 }
 
-[data-palette="vivid"] .card.project-card {
+[data-theme="dark"][data-palette="vivid"] .card.project-card {
   border: 1px solid rgba(52, 211, 153, 0.28);
   box-shadow: 0 14px 38px rgba(0, 0, 0, 0.36), 0 0 24px rgba(16, 185, 129, 0.09);
+}
+
+[data-theme="light"][data-palette="vivid"] {
+  --bg-body: #f4f8fb;
+  --bg-surface: rgba(255, 255, 255, 0.84);
+  --bg-surface-strong: rgba(255, 255, 255, 0.95);
+  --bg-panel: rgba(239, 246, 251, 0.92);
+  --bg-glass: rgba(255, 255, 255, 0.84);
+  --border-light: rgba(15, 23, 42, 0.10);
+  --border-strong: rgba(15, 138, 126, 0.42);
+  --gradient-title: linear-gradient(112deg, #0f172a 0%, #059669 36%, #0284c7 68%, #7c3aed 100%);
 }
 
 /* ---------- Reset & Base ---------- */
